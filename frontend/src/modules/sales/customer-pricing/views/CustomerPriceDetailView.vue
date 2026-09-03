@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import { useAuthStore } from '../../../../stores/auth'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { customerPricesApi } from '../api'
 import type { CustomerPriceDto } from '../types'
 

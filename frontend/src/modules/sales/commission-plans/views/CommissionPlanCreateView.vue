@@ -5,7 +5,7 @@ import InputText from 'primevue/inputtext'
 import InputNumber from 'primevue/inputnumber'
 import DatePicker from 'primevue/datepicker'
 import Button from 'primevue/button'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { commissionPlansApi } from '../api'
 import type { CommissionRateTierDto, CreateCommissionPlanRequest } from '../types'
 

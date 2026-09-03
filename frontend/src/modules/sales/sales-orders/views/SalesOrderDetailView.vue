@@ -6,7 +6,7 @@ import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import { useAuthStore } from '../../../../stores/auth'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { salesOrdersApi } from '../api'
 import type { SalesOrderDto } from '../types'
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { shipmentsApi } from '../api'
 import type { ShipmentDashboardDto } from '../types'
 

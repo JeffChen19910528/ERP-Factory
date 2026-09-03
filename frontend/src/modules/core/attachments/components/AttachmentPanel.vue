@@ -14,7 +14,7 @@ import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
 import { useAuthStore } from '../../../../stores/auth'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { attachmentsApi } from '../api'
 import type { AttachmentDto } from '../types'
 

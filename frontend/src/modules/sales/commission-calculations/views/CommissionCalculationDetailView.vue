@@ -5,7 +5,7 @@ import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import InputText from 'primevue/inputtext'
 import { useAuthStore } from '../../../../stores/auth'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { commissionCalculationsApi } from '../api'
 import type { CommissionCalculationDto } from '../types'
 

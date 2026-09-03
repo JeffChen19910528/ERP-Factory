@@ -6,7 +6,7 @@ import Column from 'primevue/column'
 import InputText from 'primevue/inputtext'
 import InputNumber from 'primevue/inputnumber'
 import Button from 'primevue/button'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { salesOrdersApi } from '../api'
 import type { SalesOrderDto } from '../types'
 

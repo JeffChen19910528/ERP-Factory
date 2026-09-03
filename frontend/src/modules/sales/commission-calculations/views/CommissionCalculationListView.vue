@@ -5,7 +5,7 @@ import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import Tag from 'primevue/tag'
 import Select from 'primevue/select'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { commissionCalculationsApi } from '../api'
 import type { CommissionCalculationDto } from '../types'
 

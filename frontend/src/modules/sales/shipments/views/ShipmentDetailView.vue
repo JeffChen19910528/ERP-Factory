@@ -11,7 +11,7 @@ import InputNumber from 'primevue/inputnumber'
 import DatePicker from 'primevue/datepicker'
 import Timeline from 'primevue/timeline'
 import { useAuthStore } from '../../../../stores/auth'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { shipmentsApi } from '../api'
 import type { ShipmentDto } from '../types'
 

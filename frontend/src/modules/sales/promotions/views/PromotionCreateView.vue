@@ -6,7 +6,7 @@ import InputNumber from 'primevue/inputnumber'
 import Select from 'primevue/select'
 import DatePicker from 'primevue/datepicker'
 import Button from 'primevue/button'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { promotionsApi } from '../api'
 import type { CreatePromotionRequest, PromotionType } from '../types'
 

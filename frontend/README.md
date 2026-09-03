@@ -33,9 +33,13 @@ follow - not just Quotation-specific code.
   (`auth.hasPermission(code)`) purely to drive which action buttons render - the backend remains the
   actual authority and enforces every policy server-side regardless of what the UI shows. TenantId/
   CompanyId are not decoded or duplicated; those stay implicit in every request via the Bearer token.
-- **Localization strings live in `src/i18n/en.ts`**, a flat key dictionary with a `t(key)` lookup - not
-  a full vue-i18n install (kept lean per this scaffold's "minimal" mandate). Established for the Sales
-  Order pages; Quotation's pages were not retrofitted (their strings are still inline English).
+- **Localization lives in `src/i18n/`**: `locales/en.ts` and `locales/zh-TW.ts` are flat, key-mirrored
+  message dictionaries; `index.ts` holds a reactive `locale` ref (persisted to `localStorage`,
+  defaulted from `navigator.language`) plus a `t(key)` lookup that reads the active locale and falls
+  back to English - not a full vue-i18n install (kept lean per this scaffold's "minimal" mandate).
+  `DefaultLayout.vue` and `LoginView.vue` render a language `<Select>` bound to `setLocale()`.
+  Established for the Sales Order pages; Quotation's pages were not retrofitted (their strings are
+  still inline English).
 
 ## Known gaps / deferred items
 
@@ -76,8 +80,12 @@ follow - not just Quotation-specific code.
 - **The step picker on the Approval Detail page is a raw step-number input**, not a proper selector
   showing each parallel step's role - acceptable for now since parallel groups are rare, but should
   become a dropdown once Delegation/multi-approver UX gets real usage.
-- **`src/i18n/en.ts` is the only locale.** No language switcher exists; a real i18n library (vue-i18n)
-  should replace the flat dictionary once a second locale is actually needed.
+- **Only the app chrome (nav/login) and the Sales Order/Reservation/Shipment/Sales Return/Invoice
+  Request/Customer Pricing/Promotion/Commission/Attachment modules are localized** (`en` and `zh-TW`,
+  switchable from the header/login `<Select>`, see `src/i18n/`). Roughly 80 other module views
+  (Finance, Purchase, most of Inventory, Warehouse Management, most of Core) still have their strings
+  hardcoded in English and are not wired to `t()` yet - migrate them into `locales/en.ts` /
+  `locales/zh-TW.ts` module-by-module rather than inline-translating in place.
 
 ## Running locally
 

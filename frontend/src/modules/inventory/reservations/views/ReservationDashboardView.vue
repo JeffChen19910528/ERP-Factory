@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { inventoryStockApi } from '../api'
 import type { InventoryDashboardDto } from '../types'
 

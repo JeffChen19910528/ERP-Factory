@@ -9,7 +9,7 @@ import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import Timeline from 'primevue/timeline'
 import { useAuthStore } from '../../../../stores/auth'
-import { t } from '../../../../i18n/en'
+import { t } from '../../../../i18n'
 import { reservationsApi } from '../api'
 import type { InventoryReservationDto, ReservationAllocationDto } from '../types'
 

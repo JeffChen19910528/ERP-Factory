@@ -1,5 +1,7 @@
 # ERP Factory
 
+[English](README.md) | [繁體中文](README.zh-TW.md)
+
 A commercial-grade, modular ERP platform built module-by-module following Clean Architecture + DDD + CQRS. See `CLAUDE.md` for the governing engineering rules, `PROGRESS.md` for current phase/module status, and `CHANGELOG.md` for what's been built so far.
 
 ## Repository layout
