@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ERP.Modules.ImportExport.Domain\ERP.Modules.ImportExport.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\Shared\ERP.BuildingBlocks.Application\ERP.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\Reporting\ERP.Modules.Reporting.Application\ERP.Modules.Reporting.Application.csproj" />
+    <ProjectReference Include="..\..\Permission\ERP.Modules.Permission.Application\ERP.Modules.Permission.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.Core" Version="1.8.23" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

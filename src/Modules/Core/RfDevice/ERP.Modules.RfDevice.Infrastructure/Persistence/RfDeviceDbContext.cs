@@ -1,0 +1,22 @@
+using Microsoft.EntityFrameworkCore;
+using RfDeviceEntity = global::ERP.Modules.RfDevice.Domain.Devices.RfDevice;
+using RfDeviceSessionEntity = global::ERP.Modules.RfDevice.Domain.Sessions.RfDeviceSession;
+using RfScanCommandEntity = global::ERP.Modules.RfDevice.Domain.ScanCommands.RfScanCommand;
+
+namespace ERP.Modules.RfDevice.Infrastructure.Persistence;
+
+public sealed class RfDeviceDbContext(DbContextOptions<RfDeviceDbContext> options) : DbContext(options)
+{
+    public DbSet<RfDeviceEntity> RfDevices => Set<RfDeviceEntity>();
+
+    public DbSet<RfDeviceSessionEntity> RfDeviceSessions => Set<RfDeviceSessionEntity>();
+
+    public DbSet<RfScanCommandEntity> RfScanCommands => Set<RfScanCommandEntity>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasDefaultSchema("rf_device");
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(RfDeviceDbContext).Assembly);
+        base.OnModelCreating(modelBuilder);
+    }
+}

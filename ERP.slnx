@@ -1,0 +1,256 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/ERP.WebHost/ERP.WebHost.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Core/" />
+  <Folder Name="/src/Modules/Core/Audit/">
+    <Project Path="src/Modules/Core/Audit/ERP.Modules.Audit.Api/ERP.Modules.Audit.Api.csproj" />
+    <Project Path="src/Modules/Core/Audit/ERP.Modules.Audit.Application/ERP.Modules.Audit.Application.csproj" />
+    <Project Path="src/Modules/Core/Audit/ERP.Modules.Audit.Domain/ERP.Modules.Audit.Domain.csproj" />
+    <Project Path="src/Modules/Core/Audit/ERP.Modules.Audit.Infrastructure/ERP.Modules.Audit.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Identity/">
+    <Project Path="src/Modules/Core/Identity/ERP.Modules.Identity.Api/ERP.Modules.Identity.Api.csproj" />
+    <Project Path="src/Modules/Core/Identity/ERP.Modules.Identity.Application/ERP.Modules.Identity.Application.csproj" />
+    <Project Path="src/Modules/Core/Identity/ERP.Modules.Identity.Domain/ERP.Modules.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Core/Identity/ERP.Modules.Identity.Infrastructure/ERP.Modules.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Notification/">
+    <Project Path="src/Modules/Core/Notification/ERP.Modules.Notification.Api/ERP.Modules.Notification.Api.csproj" />
+    <Project Path="src/Modules/Core/Notification/ERP.Modules.Notification.Application/ERP.Modules.Notification.Application.csproj" />
+    <Project Path="src/Modules/Core/Notification/ERP.Modules.Notification.Domain/ERP.Modules.Notification.Domain.csproj" />
+    <Project Path="src/Modules/Core/Notification/ERP.Modules.Notification.Infrastructure/ERP.Modules.Notification.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Organization/">
+    <Project Path="src/Modules/Core/Organization/ERP.Modules.Organization.Api/ERP.Modules.Organization.Api.csproj" />
+    <Project Path="src/Modules/Core/Organization/ERP.Modules.Organization.Application/ERP.Modules.Organization.Application.csproj" />
+    <Project Path="src/Modules/Core/Organization/ERP.Modules.Organization.Domain/ERP.Modules.Organization.Domain.csproj" />
+    <Project Path="src/Modules/Core/Organization/ERP.Modules.Organization.Infrastructure/ERP.Modules.Organization.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Permission/">
+    <Project Path="src/Modules/Core/Permission/ERP.Modules.Permission.Api/ERP.Modules.Permission.Api.csproj" />
+    <Project Path="src/Modules/Core/Permission/ERP.Modules.Permission.Application/ERP.Modules.Permission.Application.csproj" />
+    <Project Path="src/Modules/Core/Permission/ERP.Modules.Permission.Domain/ERP.Modules.Permission.Domain.csproj" />
+    <Project Path="src/Modules/Core/Permission/ERP.Modules.Permission.Infrastructure/ERP.Modules.Permission.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Reporting/">
+    <Project Path="src/Modules/Core/Reporting/ERP.Modules.Reporting.Api/ERP.Modules.Reporting.Api.csproj" />
+    <Project Path="src/Modules/Core/Reporting/ERP.Modules.Reporting.Application/ERP.Modules.Reporting.Application.csproj" />
+    <Project Path="src/Modules/Core/Reporting/ERP.Modules.Reporting.Domain/ERP.Modules.Reporting.Domain.csproj" />
+    <Project Path="src/Modules/Core/Reporting/ERP.Modules.Reporting.Infrastructure/ERP.Modules.Reporting.Infrastructure.csproj" />
+    <Project Path="tests/Reporting/ERP.Modules.Reporting.IntegrationTests/ERP.Modules.Reporting.IntegrationTests.csproj" />
+    <Project Path="tests/Reporting/ERP.Modules.Reporting.UnitTests/ERP.Modules.Reporting.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Dashboard/">
+    <Project Path="src/Modules/Core/Dashboard/ERP.Modules.Dashboard.Api/ERP.Modules.Dashboard.Api.csproj" />
+    <Project Path="src/Modules/Core/Dashboard/ERP.Modules.Dashboard.Application/ERP.Modules.Dashboard.Application.csproj" />
+    <Project Path="src/Modules/Core/Dashboard/ERP.Modules.Dashboard.Domain/ERP.Modules.Dashboard.Domain.csproj" />
+    <Project Path="src/Modules/Core/Dashboard/ERP.Modules.Dashboard.Infrastructure/ERP.Modules.Dashboard.Infrastructure.csproj" />
+    <Project Path="tests/Dashboard/ERP.Modules.Dashboard.IntegrationTests/ERP.Modules.Dashboard.IntegrationTests.csproj" />
+    <Project Path="tests/Dashboard/ERP.Modules.Dashboard.UnitTests/ERP.Modules.Dashboard.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/ImportExport/">
+    <Project Path="src/Modules/Core/ImportExport/ERP.Modules.ImportExport.Api/ERP.Modules.ImportExport.Api.csproj" />
+    <Project Path="src/Modules/Core/ImportExport/ERP.Modules.ImportExport.Application/ERP.Modules.ImportExport.Application.csproj" />
+    <Project Path="src/Modules/Core/ImportExport/ERP.Modules.ImportExport.Domain/ERP.Modules.ImportExport.Domain.csproj" />
+    <Project Path="src/Modules/Core/ImportExport/ERP.Modules.ImportExport.Infrastructure/ERP.Modules.ImportExport.Infrastructure.csproj" />
+    <Project Path="tests/ImportExport/ERP.Modules.ImportExport.IntegrationTests/ERP.Modules.ImportExport.IntegrationTests.csproj" />
+    <Project Path="tests/ImportExport/ERP.Modules.ImportExport.UnitTests/ERP.Modules.ImportExport.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Attachment/">
+    <Project Path="src/Modules/Core/Attachment/ERP.Modules.Attachment.Api/ERP.Modules.Attachment.Api.csproj" />
+    <Project Path="src/Modules/Core/Attachment/ERP.Modules.Attachment.Application/ERP.Modules.Attachment.Application.csproj" />
+    <Project Path="src/Modules/Core/Attachment/ERP.Modules.Attachment.Domain/ERP.Modules.Attachment.Domain.csproj" />
+    <Project Path="src/Modules/Core/Attachment/ERP.Modules.Attachment.Infrastructure/ERP.Modules.Attachment.Infrastructure.csproj" />
+    <Project Path="tests/Attachment/ERP.Modules.Attachment.IntegrationTests/ERP.Modules.Attachment.IntegrationTests.csproj" />
+    <Project Path="tests/Attachment/ERP.Modules.Attachment.UnitTests/ERP.Modules.Attachment.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Barcode/">
+    <Project Path="src/Modules/Core/Barcode/ERP.Modules.Barcode.Api/ERP.Modules.Barcode.Api.csproj" />
+    <Project Path="src/Modules/Core/Barcode/ERP.Modules.Barcode.Application/ERP.Modules.Barcode.Application.csproj" />
+    <Project Path="src/Modules/Core/Barcode/ERP.Modules.Barcode.Domain/ERP.Modules.Barcode.Domain.csproj" />
+    <Project Path="src/Modules/Core/Barcode/ERP.Modules.Barcode.Infrastructure/ERP.Modules.Barcode.Infrastructure.csproj" />
+    <Project Path="tests/Barcode/ERP.Modules.Barcode.IntegrationTests/ERP.Modules.Barcode.IntegrationTests.csproj" />
+    <Project Path="tests/Barcode/ERP.Modules.Barcode.UnitTests/ERP.Modules.Barcode.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/RfDevice/">
+    <Project Path="src/Modules/Core/RfDevice/ERP.Modules.RfDevice.Api/ERP.Modules.RfDevice.Api.csproj" />
+    <Project Path="src/Modules/Core/RfDevice/ERP.Modules.RfDevice.Application/ERP.Modules.RfDevice.Application.csproj" />
+    <Project Path="src/Modules/Core/RfDevice/ERP.Modules.RfDevice.Domain/ERP.Modules.RfDevice.Domain.csproj" />
+    <Project Path="src/Modules/Core/RfDevice/ERP.Modules.RfDevice.Infrastructure/ERP.Modules.RfDevice.Infrastructure.csproj" />
+    <Project Path="tests/RfDevice/ERP.Modules.RfDevice.IntegrationTests/ERP.Modules.RfDevice.IntegrationTests.csproj" />
+    <Project Path="tests/RfDevice/ERP.Modules.RfDevice.UnitTests/ERP.Modules.RfDevice.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/RuleEngine/">
+    <Project Path="src/Modules/Core/RuleEngine/ERP.Modules.RuleEngine.Api/ERP.Modules.RuleEngine.Api.csproj" />
+    <Project Path="src/Modules/Core/RuleEngine/ERP.Modules.RuleEngine.Application/ERP.Modules.RuleEngine.Application.csproj" />
+    <Project Path="src/Modules/Core/RuleEngine/ERP.Modules.RuleEngine.Domain/ERP.Modules.RuleEngine.Domain.csproj" />
+    <Project Path="src/Modules/Core/RuleEngine/ERP.Modules.RuleEngine.Infrastructure/ERP.Modules.RuleEngine.Infrastructure.csproj" />
+    <Project Path="tests/RuleEngine/ERP.Modules.RuleEngine.IntegrationTests/ERP.Modules.RuleEngine.IntegrationTests.csproj" />
+    <Project Path="tests/RuleEngine/ERP.Modules.RuleEngine.UnitTests/ERP.Modules.RuleEngine.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Core/Workflow/">
+    <Project Path="src/Modules/Core/Workflow/ERP.Modules.Workflow.Api/ERP.Modules.Workflow.Api.csproj" />
+    <Project Path="src/Modules/Core/Workflow/ERP.Modules.Workflow.Application/ERP.Modules.Workflow.Application.csproj" />
+    <Project Path="src/Modules/Core/Workflow/ERP.Modules.Workflow.Domain/ERP.Modules.Workflow.Domain.csproj" />
+    <Project Path="src/Modules/Core/Workflow/ERP.Modules.Workflow.Infrastructure/ERP.Modules.Workflow.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/MasterData/" />
+  <Folder Name="/src/Modules/MasterData/Currency/">
+    <Project Path="src/Modules/MasterData/Currency/ERP.Modules.Currency.Api/ERP.Modules.Currency.Api.csproj" />
+    <Project Path="src/Modules/MasterData/Currency/ERP.Modules.Currency.Application/ERP.Modules.Currency.Application.csproj" />
+    <Project Path="src/Modules/MasterData/Currency/ERP.Modules.Currency.Domain/ERP.Modules.Currency.Domain.csproj" />
+    <Project Path="src/Modules/MasterData/Currency/ERP.Modules.Currency.Infrastructure/ERP.Modules.Currency.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/MasterData/Customer/">
+    <Project Path="src/Modules/MasterData/Customer/ERP.Modules.Customer.Api/ERP.Modules.Customer.Api.csproj" />
+    <Project Path="src/Modules/MasterData/Customer/ERP.Modules.Customer.Application/ERP.Modules.Customer.Application.csproj" />
+    <Project Path="src/Modules/MasterData/Customer/ERP.Modules.Customer.Domain/ERP.Modules.Customer.Domain.csproj" />
+    <Project Path="src/Modules/MasterData/Customer/ERP.Modules.Customer.Infrastructure/ERP.Modules.Customer.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/MasterData/PriceList/">
+    <Project Path="src/Modules/MasterData/PriceList/ERP.Modules.PriceList.Api/ERP.Modules.PriceList.Api.csproj" />
+    <Project Path="src/Modules/MasterData/PriceList/ERP.Modules.PriceList.Application/ERP.Modules.PriceList.Application.csproj" />
+    <Project Path="src/Modules/MasterData/PriceList/ERP.Modules.PriceList.Domain/ERP.Modules.PriceList.Domain.csproj" />
+    <Project Path="src/Modules/MasterData/PriceList/ERP.Modules.PriceList.Infrastructure/ERP.Modules.PriceList.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/MasterData/Product/">
+    <Project Path="src/Modules/MasterData/Product/ERP.Modules.Product.Api/ERP.Modules.Product.Api.csproj" />
+    <Project Path="src/Modules/MasterData/Product/ERP.Modules.Product.Application/ERP.Modules.Product.Application.csproj" />
+    <Project Path="src/Modules/MasterData/Product/ERP.Modules.Product.Domain/ERP.Modules.Product.Domain.csproj" />
+    <Project Path="src/Modules/MasterData/Product/ERP.Modules.Product.Infrastructure/ERP.Modules.Product.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/MasterData/Supplier/">
+    <Project Path="src/Modules/MasterData/Supplier/ERP.Modules.Supplier.Api/ERP.Modules.Supplier.Api.csproj" />
+    <Project Path="src/Modules/MasterData/Supplier/ERP.Modules.Supplier.Application/ERP.Modules.Supplier.Application.csproj" />
+    <Project Path="src/Modules/MasterData/Supplier/ERP.Modules.Supplier.Domain/ERP.Modules.Supplier.Domain.csproj" />
+    <Project Path="src/Modules/MasterData/Supplier/ERP.Modules.Supplier.Infrastructure/ERP.Modules.Supplier.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/MasterData/Tax/">
+    <Project Path="src/Modules/MasterData/Tax/ERP.Modules.Tax.Api/ERP.Modules.Tax.Api.csproj" />
+    <Project Path="src/Modules/MasterData/Tax/ERP.Modules.Tax.Application/ERP.Modules.Tax.Application.csproj" />
+    <Project Path="src/Modules/MasterData/Tax/ERP.Modules.Tax.Domain/ERP.Modules.Tax.Domain.csproj" />
+    <Project Path="src/Modules/MasterData/Tax/ERP.Modules.Tax.Infrastructure/ERP.Modules.Tax.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/MasterData/Warehouse/">
+    <Project Path="src/Modules/MasterData/Warehouse/ERP.Modules.Warehouse.Api/ERP.Modules.Warehouse.Api.csproj" />
+    <Project Path="src/Modules/MasterData/Warehouse/ERP.Modules.Warehouse.Application/ERP.Modules.Warehouse.Application.csproj" />
+    <Project Path="src/Modules/MasterData/Warehouse/ERP.Modules.Warehouse.Domain/ERP.Modules.Warehouse.Domain.csproj" />
+    <Project Path="src/Modules/MasterData/Warehouse/ERP.Modules.Warehouse.Infrastructure/ERP.Modules.Warehouse.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Inventory/">
+    <Project Path="src/Modules/Inventory/ERP.Modules.Inventory.Api/ERP.Modules.Inventory.Api.csproj" />
+    <Project Path="src/Modules/Inventory/ERP.Modules.Inventory.Application/ERP.Modules.Inventory.Application.csproj" />
+    <Project Path="src/Modules/Inventory/ERP.Modules.Inventory.Domain/ERP.Modules.Inventory.Domain.csproj" />
+    <Project Path="src/Modules/Inventory/ERP.Modules.Inventory.Infrastructure/ERP.Modules.Inventory.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Sales/">
+    <Project Path="src/Modules/Sales/ERP.Modules.Sales.Api/ERP.Modules.Sales.Api.csproj" />
+    <Project Path="src/Modules/Sales/ERP.Modules.Sales.Application/ERP.Modules.Sales.Application.csproj" />
+    <Project Path="src/Modules/Sales/ERP.Modules.Sales.Domain/ERP.Modules.Sales.Domain.csproj" />
+    <Project Path="src/Modules/Sales/ERP.Modules.Sales.Infrastructure/ERP.Modules.Sales.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Purchase/">
+    <Project Path="src/Modules/Purchase/ERP.Modules.Purchase.Api/ERP.Modules.Purchase.Api.csproj" />
+    <Project Path="src/Modules/Purchase/ERP.Modules.Purchase.Application/ERP.Modules.Purchase.Application.csproj" />
+    <Project Path="src/Modules/Purchase/ERP.Modules.Purchase.Domain/ERP.Modules.Purchase.Domain.csproj" />
+    <Project Path="src/Modules/Purchase/ERP.Modules.Purchase.Infrastructure/ERP.Modules.Purchase.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/WarehouseManagement/">
+    <Project Path="src/Modules/WarehouseManagement/ERP.Modules.WarehouseManagement.Api/ERP.Modules.WarehouseManagement.Api.csproj" />
+    <Project Path="src/Modules/WarehouseManagement/ERP.Modules.WarehouseManagement.Application/ERP.Modules.WarehouseManagement.Application.csproj" />
+    <Project Path="src/Modules/WarehouseManagement/ERP.Modules.WarehouseManagement.Domain/ERP.Modules.WarehouseManagement.Domain.csproj" />
+    <Project Path="src/Modules/WarehouseManagement/ERP.Modules.WarehouseManagement.Infrastructure/ERP.Modules.WarehouseManagement.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Finance/">
+    <Project Path="src/Modules/Finance/ERP.Modules.Finance.Api/ERP.Modules.Finance.Api.csproj" />
+    <Project Path="src/Modules/Finance/ERP.Modules.Finance.Application/ERP.Modules.Finance.Application.csproj" />
+    <Project Path="src/Modules/Finance/ERP.Modules.Finance.Domain/ERP.Modules.Finance.Domain.csproj" />
+    <Project Path="src/Modules/Finance/ERP.Modules.Finance.Infrastructure/ERP.Modules.Finance.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/ERP.BuildingBlocks.Api/ERP.BuildingBlocks.Api.csproj" />
+    <Project Path="src/Shared/ERP.BuildingBlocks.Application/ERP.BuildingBlocks.Application.csproj" />
+    <Project Path="src/Shared/ERP.BuildingBlocks.Persistence/ERP.BuildingBlocks.Persistence.csproj" />
+    <Project Path="src/Shared/ERP.BuildingBlocks.Security/ERP.BuildingBlocks.Security.csproj" />
+    <Project Path="src/Shared/ERP.SharedKernel/ERP.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Host/">
+    <Project Path="tests/Host/ERP.WebHost.SecurityHardeningTests/ERP.WebHost.SecurityHardeningTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Audit/">
+    <Project Path="tests/Audit/ERP.Modules.Audit.IntegrationTests/ERP.Modules.Audit.IntegrationTests.csproj" />
+    <Project Path="tests/Audit/ERP.Modules.Audit.UnitTests/ERP.Modules.Audit.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Currency/">
+    <Project Path="tests/Currency/ERP.Modules.Currency.IntegrationTests/ERP.Modules.Currency.IntegrationTests.csproj" />
+    <Project Path="tests/Currency/ERP.Modules.Currency.UnitTests/ERP.Modules.Currency.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Customer/">
+    <Project Path="tests/Customer/ERP.Modules.Customer.IntegrationTests/ERP.Modules.Customer.IntegrationTests.csproj" />
+    <Project Path="tests/Customer/ERP.Modules.Customer.UnitTests/ERP.Modules.Customer.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Identity/">
+    <Project Path="tests/Identity/ERP.Modules.Identity.IntegrationTests/ERP.Modules.Identity.IntegrationTests.csproj" />
+    <Project Path="tests/Identity/ERP.Modules.Identity.UnitTests/ERP.Modules.Identity.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Notification/">
+    <Project Path="tests/Notification/ERP.Modules.Notification.IntegrationTests/ERP.Modules.Notification.IntegrationTests.csproj" />
+    <Project Path="tests/Notification/ERP.Modules.Notification.UnitTests/ERP.Modules.Notification.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Organization/">
+    <Project Path="tests/Organization/ERP.Modules.Organization.IntegrationTests/ERP.Modules.Organization.IntegrationTests.csproj" />
+    <Project Path="tests/Organization/ERP.Modules.Organization.UnitTests/ERP.Modules.Organization.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Permission/">
+    <Project Path="tests/Permission/ERP.Modules.Permission.IntegrationTests/ERP.Modules.Permission.IntegrationTests.csproj" />
+    <Project Path="tests/Permission/ERP.Modules.Permission.UnitTests/ERP.Modules.Permission.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/PriceList/">
+    <Project Path="tests/PriceList/ERP.Modules.PriceList.IntegrationTests/ERP.Modules.PriceList.IntegrationTests.csproj" />
+    <Project Path="tests/PriceList/ERP.Modules.PriceList.UnitTests/ERP.Modules.PriceList.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Product/">
+    <Project Path="tests/Product/ERP.Modules.Product.IntegrationTests/ERP.Modules.Product.IntegrationTests.csproj" />
+    <Project Path="tests/Product/ERP.Modules.Product.UnitTests/ERP.Modules.Product.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Inventory/">
+    <Project Path="tests/Inventory/ERP.Modules.Inventory.IntegrationTests/ERP.Modules.Inventory.IntegrationTests.csproj" />
+    <Project Path="tests/Inventory/ERP.Modules.Inventory.UnitTests/ERP.Modules.Inventory.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/WarehouseManagement/">
+    <Project Path="tests/WarehouseManagement/ERP.Modules.WarehouseManagement.IntegrationTests/ERP.Modules.WarehouseManagement.IntegrationTests.csproj" />
+    <Project Path="tests/WarehouseManagement/ERP.Modules.WarehouseManagement.UnitTests/ERP.Modules.WarehouseManagement.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Finance/">
+    <Project Path="tests/Finance/ERP.Modules.Finance.IntegrationTests/ERP.Modules.Finance.IntegrationTests.csproj" />
+    <Project Path="tests/Finance/ERP.Modules.Finance.UnitTests/ERP.Modules.Finance.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Purchase/">
+    <Project Path="tests/Purchase/ERP.Modules.Purchase.IntegrationTests/ERP.Modules.Purchase.IntegrationTests.csproj" />
+    <Project Path="tests/Purchase/ERP.Modules.Purchase.UnitTests/ERP.Modules.Purchase.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Sales/">
+    <Project Path="tests/Sales/ERP.Modules.Sales.IntegrationTests/ERP.Modules.Sales.IntegrationTests.csproj" />
+    <Project Path="tests/Sales/ERP.Modules.Sales.UnitTests/ERP.Modules.Sales.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Supplier/">
+    <Project Path="tests/Supplier/ERP.Modules.Supplier.IntegrationTests/ERP.Modules.Supplier.IntegrationTests.csproj" />
+    <Project Path="tests/Supplier/ERP.Modules.Supplier.UnitTests/ERP.Modules.Supplier.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Tax/">
+    <Project Path="tests/Tax/ERP.Modules.Tax.IntegrationTests/ERP.Modules.Tax.IntegrationTests.csproj" />
+    <Project Path="tests/Tax/ERP.Modules.Tax.UnitTests/ERP.Modules.Tax.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Warehouse/">
+    <Project Path="tests/Warehouse/ERP.Modules.Warehouse.IntegrationTests/ERP.Modules.Warehouse.IntegrationTests.csproj" />
+    <Project Path="tests/Warehouse/ERP.Modules.Warehouse.UnitTests/ERP.Modules.Warehouse.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Workflow/">
+    <Project Path="tests/Workflow/ERP.Modules.Workflow.IntegrationTests/ERP.Modules.Workflow.IntegrationTests.csproj" />
+    <Project Path="tests/Workflow/ERP.Modules.Workflow.UnitTests/ERP.Modules.Workflow.UnitTests.csproj" />
+  </Folder>
+</Solution>

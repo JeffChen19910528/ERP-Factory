@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ERP.Modules.Finance.Domain\ERP.Modules.Finance.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Shared\ERP.BuildingBlocks.Application\ERP.BuildingBlocks.Application.csproj" />
+    <!-- Direct project reference to Reporting's Application layer to reuse IReportDataProvider/
+         ReportDataResult rather than duplicating a second provider abstraction, exactly mirroring
+         Dashboard.Application's own identical reference (see its csproj comment) and Reporting's own
+         reference to Audit.Application. Both Reporting and Finance's own Dashboard widget providers
+         (src/Modules/Finance/ERP.Modules.Finance.Application/Dashboard/Providers) live in the same Host
+         process. Finance.Application never references Reporting.Domain/Infrastructure, and never modifies
+         any Reporting file. -->
+    <ProjectReference Include="..\..\Core\Reporting\ERP.Modules.Reporting.Application\ERP.Modules.Reporting.Application.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

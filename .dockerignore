@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/.vs/
+**/.vscode/
+**/*.user
+**/dist/
+frontend/
+tests/
+docs/
+.git/
+.github/
+*.md
+.env
+.env.*
+!.env.example
