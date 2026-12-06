@@ -52,10 +52,33 @@ public sealed class GetIncomeStatementSummaryQueryHandlerTests
         return balance;
     }
 
+    /// <summary>The handler batch-loads accounts; resolve each id through the per-test GetByIdAsync setups.</summary>
+    private static void WireBatchLookup(Mock<IAccountRepository> accountRepo) =>
+        accountRepo.Setup(r => r.GetByIdsAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<CancellationToken>()))
+            .Returns(async (IReadOnlyCollection<Guid> ids, CancellationToken ct) =>
+            {
+                var result = new Dictionary<Guid, AccountAggregate>();
+                foreach (var id in ids)
+                {
+                    var account = await accountRepo.Object.GetByIdAsync(id, ct);
+                    if (account is not null)
+                    {
+                        result[id] = account;
+                    }
+                }
+
+                return (IReadOnlyDictionary<Guid, AccountAggregate>)result;
+            });
+
     private static (
         Mock<ILedgerBalanceRepository> LedgerBalanceRepository, Mock<IAccountRepository> AccountRepository, ICurrentUserContext CurrentUser)
-        BuildMocks(Guid? companyId = null) =>
-        (new Mock<ILedgerBalanceRepository>(), new Mock<IAccountRepository>(), new FakeCurrentUserContext(TenantId, companyId ?? CompanyId, Guid.NewGuid()));
+        BuildMocks(Guid? companyId = null)
+    {
+        var accountRepo = new Mock<IAccountRepository>();
+        WireBatchLookup(accountRepo);
+
+        return (new Mock<ILedgerBalanceRepository>(), accountRepo, new FakeCurrentUserContext(TenantId, companyId ?? CompanyId, Guid.NewGuid()));
+    }
 
     [Fact]
     public async Task Handle_Should_ReturnZeroTotals_When_PeriodHasNoBalances()
@@ -164,6 +187,7 @@ public sealed class GetIncomeStatementSummaryQueryHandlerTests
 
         var ledgerRepo = new Mock<ILedgerBalanceRepository>();
         var accountRepo = new Mock<IAccountRepository>();
+        WireBatchLookup(accountRepo);
         ledgerRepo.Setup(r => r.GetByFiscalPeriodAsync(companyA, FiscalPeriodId, null, It.IsAny<CancellationToken>())).ReturnsAsync([balanceA]);
         ledgerRepo.Setup(r => r.GetByFiscalPeriodAsync(companyB, FiscalPeriodId, null, It.IsAny<CancellationToken>())).ReturnsAsync([balanceB]);
         accountRepo.Setup(r => r.GetByIdAsync(revenueAccountA.Id, It.IsAny<CancellationToken>())).ReturnsAsync(revenueAccountA);

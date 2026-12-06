@@ -10,11 +10,11 @@ public sealed class CashBalanceReadStore(FinanceDbContext dbContext) : ICashBala
 {
     public async Task<CashBalanceDto> GetAsync(GetCashBalanceQuery query, CancellationToken cancellationToken = default)
     {
-        var account = await dbContext.CashAccounts.FirstOrDefaultAsync(
+        var account = await dbContext.CashAccounts.AsNoTracking().FirstOrDefaultAsync(
             a => a.Id == query.CashAccountId && a.CompanyId == query.CompanyId, cancellationToken)
             ?? throw new EntityNotFoundException("CashAccount", query.CashAccountId);
 
-        var postedDelta = await dbContext.CashTransactions
+        var postedDelta = await dbContext.CashTransactions.AsNoTracking()
             .Where(t => t.CompanyId == query.CompanyId && t.CashAccountId == query.CashAccountId && t.Status == CashTransactionStatus.Posted)
             .ToListAsync(cancellationToken);
 

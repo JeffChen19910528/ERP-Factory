@@ -10,7 +10,7 @@ public sealed class BinSearchReadStore(WarehouseManagementDbContext dbContext) :
     public async Task<PagedResult<BinDto>> SearchAsync(SearchBinsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var bins = dbContext.Bins.Where(b => b.CompanyId == query.CompanyId).AsQueryable();
+        var bins = dbContext.Bins.AsNoTracking().Where(b => b.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.WarehouseId.HasValue)
         {

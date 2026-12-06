@@ -12,7 +12,7 @@ public sealed class CompanySearchReadStore(OrganizationDbContext dbContext) : IC
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Companies.Where(c => c.TenantId == tenantId).AsQueryable();
+        var query = dbContext.Companies.AsNoTracking().Where(c => c.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

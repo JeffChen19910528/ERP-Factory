@@ -16,7 +16,7 @@ public sealed class RuleDefinitionSearchReadStore(RuleEngineDbContext dbContext)
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.RuleDefinitions.Where(r => r.TenantId == tenantId).AsQueryable();
+        var query = dbContext.RuleDefinitions.AsNoTracking().Where(r => r.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(category))
         {

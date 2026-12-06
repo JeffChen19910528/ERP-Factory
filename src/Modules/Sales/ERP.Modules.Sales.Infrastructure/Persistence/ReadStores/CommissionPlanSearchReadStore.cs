@@ -12,7 +12,7 @@ public sealed class CommissionPlanSearchReadStore(SalesDbContext dbContext) : IC
         Guid companyId, PagedQueryParameters parameters, string? status, string? code, Guid? salespersonId,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.CommissionPlans.Where(p => p.CompanyId == companyId).AsQueryable();
+        var query = dbContext.CommissionPlans.AsNoTracking().Where(p => p.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<CommissionPlanStatus>(status, ignoreCase: true, out var parsedStatus))
         {

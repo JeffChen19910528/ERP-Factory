@@ -10,7 +10,7 @@ public sealed class BankRegisterReadStore(FinanceDbContext dbContext) : IBankReg
 {
     public async Task<BankRegisterDto> GetAsync(GetBankRegisterQuery query, CancellationToken cancellationToken = default)
     {
-        var transactions = dbContext.BankTransactions
+        var transactions = dbContext.BankTransactions.AsNoTracking()
             .Where(t => t.CompanyId == query.CompanyId && t.Status == BankTransactionStatus.Posted)
             .AsQueryable();
 

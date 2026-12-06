@@ -9,7 +9,7 @@ public sealed class QuotationSearchReadStore(SalesDbContext dbContext) : IQuotat
 {
     public async Task<PagedResult<QuotationDto>> SearchAsync(Guid companyId, PagedQueryParameters parameters, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Quotations.Where(q => q.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Quotations.AsNoTracking().Where(q => q.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

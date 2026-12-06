@@ -14,14 +14,14 @@ public sealed class VendorStatementReadStore(FinanceDbContext dbContext) : IVend
 {
     public async Task<VendorStatementDto> GetAsync(GetVendorStatementQuery query, CancellationToken cancellationToken = default)
     {
-        var invoices = await dbContext.SupplierInvoices
+        var invoices = await dbContext.SupplierInvoices.AsNoTracking()
             .Where(i => i.CompanyId == query.CompanyId && i.SupplierId == query.SupplierId && i.Status == SupplierInvoiceStatus.Approved
                 && i.InvoiceDate >= query.DateFrom && i.InvoiceDate <= query.DateTo)
             .ToListAsync(cancellationToken);
 
         var invoiceIds = invoices.Select(i => i.Id).ToList();
 
-        var notes = await dbContext.SupplierNotes
+        var notes = await dbContext.SupplierNotes.AsNoTracking()
             .Where(n => n.CompanyId == query.CompanyId && n.Status == SupplierNoteStatus.Approved && invoiceIds.Contains(n.SupplierInvoiceId)
                 && n.PostingDate >= query.DateFrom && n.PostingDate <= query.DateTo)
             .ToListAsync(cancellationToken);

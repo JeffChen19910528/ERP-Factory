@@ -13,7 +13,7 @@ public sealed class TaxPostingSearchReadStore(FinanceDbContext dbContext) : ITax
     public async Task<PagedResult<TaxPostingDto>> SearchAsync(SearchTaxPostingsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var postings = dbContext.TaxPostings.Where(p => p.CompanyId == query.CompanyId).AsQueryable();
+        var postings = dbContext.TaxPostings.AsNoTracking().Where(p => p.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalPeriodId.HasValue)
         {

@@ -11,7 +11,7 @@ public sealed class SalesOrderSearchReadStore(SalesDbContext dbContext) : ISales
     public async Task<PagedResult<SalesOrderDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, string? status, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.SalesOrders.Where(o => o.CompanyId == companyId).AsQueryable();
+        var query = dbContext.SalesOrders.AsNoTracking().Where(o => o.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

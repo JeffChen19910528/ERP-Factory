@@ -11,7 +11,7 @@ public sealed class FiscalYearSearchReadStore(FinanceDbContext dbContext) : IFis
     public async Task<PagedResult<FiscalYearDto>> SearchAsync(SearchFiscalYearsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var years = dbContext.FiscalYears.Include(y => y.Periods).Where(y => y.CompanyId == query.CompanyId).AsQueryable();
+        var years = dbContext.FiscalYears.AsNoTracking().Include(y => y.Periods).Where(y => y.CompanyId == query.CompanyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

@@ -10,7 +10,7 @@ public sealed class CycleCountPlanSearchReadStore(InventoryDbContext dbContext) 
     public async Task<PagedResult<CycleCountPlanDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, Guid? warehouseId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.CycleCountPlans.Include(p => p.Tasks).Where(p => p.CompanyId == companyId).AsQueryable();
+        var query = dbContext.CycleCountPlans.AsNoTracking().Include(p => p.Tasks).Where(p => p.CompanyId == companyId).AsQueryable();
 
         if (warehouseId.HasValue)
         {

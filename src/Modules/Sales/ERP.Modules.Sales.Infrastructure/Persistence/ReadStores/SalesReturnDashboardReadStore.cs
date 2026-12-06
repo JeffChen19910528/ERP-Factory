@@ -8,7 +8,7 @@ public sealed class SalesReturnDashboardReadStore(SalesDbContext dbContext) : IS
 {
     public async Task<SalesReturnDashboardDto> GetAsync(Guid companyId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.SalesReturns.Where(r => r.CompanyId == companyId);
+        var query = dbContext.SalesReturns.AsNoTracking().Where(r => r.CompanyId == companyId);
 
         var pendingApprovalCount = await query.CountAsync(r => r.Status == SalesReturnStatus.Submitted, cancellationToken);
         var approvedCount = await query.CountAsync(r => r.Status == SalesReturnStatus.Approved, cancellationToken);

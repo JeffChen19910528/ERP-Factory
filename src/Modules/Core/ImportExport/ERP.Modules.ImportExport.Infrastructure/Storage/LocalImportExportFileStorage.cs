@@ -53,6 +53,7 @@ public sealed class LocalImportExportFileStorage(IOptions<ImportExportStorageOpt
 
     public async Task<string> SaveArtifactAsync(Guid tenantId, Guid batchId, string fileName, byte[] content, string contentType, CancellationToken cancellationToken = default)
     {
+        fileName = Path.GetFileName(fileName); // strip any directory segments (path traversal)
         var directory = Path.Combine(_options.RootPath, tenantId.ToString("N"), batchId.ToString("N"));
         Directory.CreateDirectory(directory);
 
@@ -66,7 +67,7 @@ public sealed class LocalImportExportFileStorage(IOptions<ImportExportStorageOpt
 
     public async Task<StoredFile> ReadAsync(string reference, CancellationToken cancellationToken = default)
     {
-        var fullPath = Path.Combine(_options.RootPath, reference);
+        var fullPath = ResolveWithinRoot(_options.RootPath, reference);
         var directory = Path.GetDirectoryName(fullPath)!;
         var fileName = Path.GetFileName(fullPath);
         var metadataPath = Path.Combine(directory, $"{fileName}.metadata.json");
@@ -95,6 +96,21 @@ public sealed class LocalImportExportFileStorage(IOptions<ImportExportStorageOpt
         ImportFileFormat.Excel => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         _ => "application/octet-stream"
     };
+
+    /// <summary>Resolves <paramref name="reference"/> under <paramref name="rootPath"/> and rejects anything that escapes it
+    /// (e.g. "..\..\x" or an absolute path) - defence in depth against path traversal even though references normally come from the database.</summary>
+    private static string ResolveWithinRoot(string rootPath, string reference)
+    {
+        var root = Path.GetFullPath(rootPath);
+        var full = Path.GetFullPath(Path.Combine(root, reference));
+        var rootWithSeparator = root.EndsWith(Path.DirectorySeparatorChar) ? root : root + Path.DirectorySeparatorChar;
+        if (!full.StartsWith(rootWithSeparator, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new EntityNotFoundException("StoredFile", reference);
+        }
+
+        return full;
+    }
 
     private sealed record StoredFileMetadata(string FileName, string ContentType);
 }

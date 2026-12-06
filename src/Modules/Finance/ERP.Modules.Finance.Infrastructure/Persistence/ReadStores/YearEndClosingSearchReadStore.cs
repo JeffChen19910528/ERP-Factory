@@ -12,7 +12,7 @@ public sealed class YearEndClosingSearchReadStore(FinanceDbContext dbContext) : 
     public async Task<PagedResult<YearEndClosingDto>> SearchAsync(SearchYearEndClosingsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var items = dbContext.YearEndClosings.Where(y => y.CompanyId == query.CompanyId).AsQueryable();
+        var items = dbContext.YearEndClosings.AsNoTracking().Where(y => y.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalYearId.HasValue)
         {

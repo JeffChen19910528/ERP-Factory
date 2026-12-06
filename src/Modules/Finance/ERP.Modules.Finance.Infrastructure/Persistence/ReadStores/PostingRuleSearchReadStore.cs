@@ -11,7 +11,7 @@ public sealed class PostingRuleSearchReadStore(FinanceDbContext dbContext) : IPo
     public async Task<PagedResult<PostingRuleDto>> SearchAsync(SearchPostingRulesQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var rules = dbContext.PostingRules.Where(r => r.CompanyId == query.CompanyId).AsQueryable();
+        var rules = dbContext.PostingRules.AsNoTracking().Where(r => r.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.IsActive.HasValue)
         {

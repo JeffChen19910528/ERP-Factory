@@ -13,7 +13,7 @@ public sealed class VoucherSearchReadStore(FinanceDbContext dbContext) : IVouche
     public async Task<PagedResult<VoucherDto>> SearchAsync(SearchVouchersQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var vouchers = dbContext.Vouchers.Include(v => v.Lines).Where(v => v.CompanyId == query.CompanyId).AsQueryable();
+        var vouchers = dbContext.Vouchers.AsNoTracking().Include(v => v.Lines).Where(v => v.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalPeriodId.HasValue)
         {

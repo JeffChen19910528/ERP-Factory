@@ -10,7 +10,7 @@ public sealed class RfDeviceSessionSearchReadStore(RfDeviceDbContext dbContext) 
     public async Task<PagedResult<RfDeviceSessionDto>> SearchAsync(SearchDeviceSessionsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var sessions = dbContext.RfDeviceSessions.Where(s => s.CompanyId == query.CompanyId).AsQueryable();
+        var sessions = dbContext.RfDeviceSessions.AsNoTracking().Where(s => s.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.DeviceId.HasValue)
         {

@@ -11,7 +11,7 @@ public sealed class SupplierQuotationSearchReadStore(PurchaseDbContext dbContext
     public async Task<PagedResult<SupplierQuotationDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, Guid? rfqId, Guid? supplierId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.SupplierQuotations.Include(q => q.Lines).Where(q => q.CompanyId == companyId).AsQueryable();
+        var query = dbContext.SupplierQuotations.AsNoTracking().Include(q => q.Lines).Where(q => q.CompanyId == companyId).AsQueryable();
 
         if (rfqId.HasValue)
         {

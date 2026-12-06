@@ -10,7 +10,7 @@ public sealed class StockAdjustmentSearchReadStore(InventoryDbContext dbContext)
     public async Task<PagedResult<StockAdjustmentDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.StockAdjustments.Include(a => a.Lines).Where(a => a.CompanyId == companyId).AsQueryable();
+        var query = dbContext.StockAdjustments.AsNoTracking().Include(a => a.Lines).Where(a => a.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

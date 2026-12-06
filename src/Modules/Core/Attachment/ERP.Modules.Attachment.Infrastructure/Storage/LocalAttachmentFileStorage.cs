@@ -44,7 +44,7 @@ public sealed class LocalAttachmentFileStorage(IOptions<AttachmentStorageOptions
 
     public async Task<StoredFile> ReadAsync(string reference, CancellationToken cancellationToken = default)
     {
-        var fullPath = Path.Combine(_options.RootPath, reference);
+        var fullPath = ResolveWithinRoot(_options.RootPath, reference);
         var directory = Path.GetDirectoryName(fullPath)!;
         var metadataPath = Path.Combine(directory, "content.metadata.json");
 
@@ -58,6 +58,21 @@ public sealed class LocalAttachmentFileStorage(IOptions<AttachmentStorageOptions
 
         var content = await File.ReadAllBytesAsync(fullPath, cancellationToken);
         return new StoredFile(content, metadata.ContentType, metadata.FileName);
+    }
+
+    /// <summary>Resolves <paramref name="reference"/> under <paramref name="rootPath"/> and rejects anything that escapes it
+    /// (e.g. "..\..\x" or an absolute path) - defence in depth against path traversal even though references normally come from the database.</summary>
+    private static string ResolveWithinRoot(string rootPath, string reference)
+    {
+        var root = Path.GetFullPath(rootPath);
+        var full = Path.GetFullPath(Path.Combine(root, reference));
+        var rootWithSeparator = root.EndsWith(Path.DirectorySeparatorChar) ? root : root + Path.DirectorySeparatorChar;
+        if (!full.StartsWith(rootWithSeparator, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new EntityNotFoundException("StoredFile", reference);
+        }
+
+        return full;
     }
 
     private sealed record StoredFileMetadata(string FileName, string ContentType);

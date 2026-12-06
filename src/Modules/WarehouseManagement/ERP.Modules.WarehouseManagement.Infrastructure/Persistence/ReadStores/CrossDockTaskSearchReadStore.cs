@@ -10,7 +10,7 @@ public sealed class CrossDockTaskSearchReadStore(WarehouseManagementDbContext db
     public async Task<PagedResult<CrossDockTaskDto>> SearchAsync(SearchCrossDockTasksQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var tasks = dbContext.CrossDockTasks.Where(t => t.CompanyId == query.CompanyId).AsQueryable();
+        var tasks = dbContext.CrossDockTasks.AsNoTracking().Where(t => t.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.Status.HasValue)
         {

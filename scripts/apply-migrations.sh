@@ -53,7 +53,7 @@ while IFS= read -r relative_project; do
         echo "==> [$module_name] FAILED"
         FAILED+=("$module_name")
     fi
-done < "$MODULE_LIST_FILE"
+done < <(tr -d '\r' < "$MODULE_LIST_FILE")
 
 echo ""
 if [[ ${#FAILED[@]} -gt 0 ]]; then

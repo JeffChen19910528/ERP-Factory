@@ -9,7 +9,7 @@ public sealed class StockReadStore(InventoryDbContext dbContext) : IStockReadSto
     public async Task<IReadOnlyCollection<StockItemDto>> GetForProductAsync(
         Guid companyId, Guid productId, Guid? warehouseId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.StockItems.Where(s => s.CompanyId == companyId && s.ProductId == productId);
+        var query = dbContext.StockItems.AsNoTracking().Where(s => s.CompanyId == companyId && s.ProductId == productId);
 
         if (warehouseId is { } id)
         {

@@ -9,7 +9,7 @@ public sealed class ShipmentDashboardReadStore(SalesDbContext dbContext) : IShip
     public async Task<ShipmentDashboardDto> GetAsync(Guid companyId, CancellationToken cancellationToken = default)
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
-        var query = dbContext.Shipments.Where(s => s.CompanyId == companyId);
+        var query = dbContext.Shipments.AsNoTracking().Where(s => s.CompanyId == companyId);
 
         var pendingShipmentCount = await query.CountAsync(s => s.Status == ShipmentStatus.Draft, cancellationToken);
         var pickingTaskCount = await query.CountAsync(s => s.Status == ShipmentStatus.Picking, cancellationToken);

@@ -12,7 +12,7 @@ public sealed class TaxAccountMappingSearchReadStore(FinanceDbContext dbContext)
         SearchTaxAccountMappingsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var mappings = dbContext.TaxAccountMappings.Where(m => m.CompanyId == query.CompanyId).AsQueryable();
+        var mappings = dbContext.TaxAccountMappings.AsNoTracking().Where(m => m.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.TaxProfileId.HasValue)
         {

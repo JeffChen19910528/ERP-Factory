@@ -1,3 +1,5 @@
+using ERP.BuildingBlocks.Persistence;
+using ERP.SharedKernel.Context;
 using Microsoft.EntityFrameworkCore;
 using ERP.Modules.Purchase.Infrastructure.Persistence.Sequences;
 using GoodsReceiptEntity = global::ERP.Modules.Purchase.Domain.GoodsReceipts.GoodsReceipt;
@@ -9,7 +11,8 @@ using SupplierQuotationEntity = global::ERP.Modules.Purchase.Domain.SupplierQuot
 
 namespace ERP.Modules.Purchase.Infrastructure.Persistence;
 
-public sealed class PurchaseDbContext(DbContextOptions<PurchaseDbContext> options) : DbContext(options)
+public sealed class PurchaseDbContext(DbContextOptions<PurchaseDbContext> options, ICurrentUserContext? currentUser = null)
+    : TenantScopedDbContext(options, currentUser)
 {
     public DbSet<PurchaseRequestEntity> PurchaseRequests => Set<PurchaseRequestEntity>();
 
@@ -37,6 +40,7 @@ public sealed class PurchaseDbContext(DbContextOptions<PurchaseDbContext> option
     {
         modelBuilder.HasDefaultSchema("purchase");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PurchaseDbContext).Assembly);
+        ApplyTenantIsolation(modelBuilder);
         base.OnModelCreating(modelBuilder);
     }
 }

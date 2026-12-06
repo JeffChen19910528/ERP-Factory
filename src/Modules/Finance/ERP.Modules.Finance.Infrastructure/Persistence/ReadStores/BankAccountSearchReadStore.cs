@@ -12,7 +12,7 @@ public sealed class BankAccountSearchReadStore(FinanceDbContext dbContext) : IBa
     public async Task<PagedResult<BankAccountDto>> SearchAsync(SearchBankAccountsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var accounts = dbContext.BankAccounts.Where(a => a.CompanyId == query.CompanyId).AsQueryable();
+        var accounts = dbContext.BankAccounts.AsNoTracking().Where(a => a.CompanyId == query.CompanyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(query.Status) && Enum.TryParse<BankAccountStatus>(query.Status, true, out var status))
         {

@@ -12,7 +12,7 @@ public sealed class ReservationSearchReadStore(InventoryDbContext dbContext) : I
     public async Task<PagedResult<InventoryReservationDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, string? status, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Reservations.Where(r => r.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Reservations.AsNoTracking().Where(r => r.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

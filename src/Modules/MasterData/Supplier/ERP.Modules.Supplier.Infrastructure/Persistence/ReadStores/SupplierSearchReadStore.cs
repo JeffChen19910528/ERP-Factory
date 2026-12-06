@@ -12,7 +12,7 @@ public sealed class SupplierSearchReadStore(SupplierDbContext dbContext) : ISupp
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Suppliers.Where(s => s.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Suppliers.AsNoTracking().Where(s => s.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

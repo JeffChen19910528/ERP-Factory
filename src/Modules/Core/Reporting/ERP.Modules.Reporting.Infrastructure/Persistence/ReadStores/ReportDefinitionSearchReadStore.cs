@@ -17,7 +17,7 @@ public sealed class ReportDefinitionSearchReadStore(ReportingDbContext dbContext
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.ReportDefinitions.Where(r => r.TenantId == tenantId).AsQueryable();
+        var query = dbContext.ReportDefinitions.AsNoTracking().Where(r => r.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(providerKey))
         {

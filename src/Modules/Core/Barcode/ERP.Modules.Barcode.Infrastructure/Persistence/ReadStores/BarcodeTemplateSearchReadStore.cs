@@ -10,7 +10,7 @@ public sealed class BarcodeTemplateSearchReadStore(BarcodeDbContext dbContext) :
     public async Task<PagedResult<BarcodeTemplateDto>> SearchAsync(SearchBarcodeTemplatesQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var templates = dbContext.BarcodeTemplates.Include(t => t.Gs1Elements).Where(t => t.CompanyId == query.CompanyId).AsQueryable();
+        var templates = dbContext.BarcodeTemplates.AsNoTracking().Include(t => t.Gs1Elements).Where(t => t.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.Symbology.HasValue)
         {

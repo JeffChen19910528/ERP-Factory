@@ -10,7 +10,7 @@ public sealed class WarehouseTaskSearchReadStore(WarehouseManagementDbContext db
     public async Task<PagedResult<WarehouseTaskDto>> SearchAsync(SearchWarehouseTasksQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var tasks = dbContext.WarehouseTasks.Where(t => t.CompanyId == query.CompanyId).AsQueryable();
+        var tasks = dbContext.WarehouseTasks.AsNoTracking().Where(t => t.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.WarehouseId.HasValue)
         {

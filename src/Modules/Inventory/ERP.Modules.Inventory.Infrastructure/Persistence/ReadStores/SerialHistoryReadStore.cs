@@ -13,7 +13,7 @@ public sealed class SerialHistoryReadStore(InventoryDbContext dbContext) : ISeri
     public async Task<IReadOnlyCollection<InventoryTransactionDto>> GetHistoryAsync(
         Guid companyId, Guid productId, string serialNumber, CancellationToken cancellationToken = default)
     {
-        var transactions = await dbContext.InventoryTransactions
+        var transactions = await dbContext.InventoryTransactions.AsNoTracking()
             .Where(t => t.CompanyId == companyId && t.ProductId == productId)
             .OrderBy(t => t.TransactionDate)
             .ToListAsync(cancellationToken);

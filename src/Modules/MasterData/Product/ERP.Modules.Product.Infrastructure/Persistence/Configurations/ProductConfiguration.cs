@@ -29,6 +29,8 @@ public sealed class ProductConfiguration : IEntityTypeConfiguration<ProductEntit
 
         builder.HasIndex(p => new { p.CompanyId, p.Code }).IsUnique().HasDatabaseName("UX_Product_Company_Code");
         builder.HasIndex(p => p.TenantId).HasDatabaseName("IX_Product_TenantId");
+        // Backs the default list sort (ORDER BY Name) per company - without it every page is a full sort of the company's rows.
+        builder.HasIndex(p => new { p.CompanyId, p.Name }).HasDatabaseName("IX_Product_Company_Name");
         builder.HasIndex(p => p.Status).HasDatabaseName("IX_Product_Status");
 
         builder.HasQueryFilter(p => p.DeletedAt == null);

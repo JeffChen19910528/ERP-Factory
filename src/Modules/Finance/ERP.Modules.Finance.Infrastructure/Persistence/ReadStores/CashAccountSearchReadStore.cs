@@ -13,7 +13,7 @@ public sealed class CashAccountSearchReadStore(FinanceDbContext dbContext) : ICa
     public async Task<PagedResult<CashAccountDto>> SearchAsync(SearchCashAccountsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var accounts = dbContext.CashAccounts.Where(a => a.CompanyId == query.CompanyId).AsQueryable();
+        var accounts = dbContext.CashAccounts.AsNoTracking().Where(a => a.CompanyId == query.CompanyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(query.CashAccountType) && Enum.TryParse<CashAccountType>(query.CashAccountType, true, out var type))
         {

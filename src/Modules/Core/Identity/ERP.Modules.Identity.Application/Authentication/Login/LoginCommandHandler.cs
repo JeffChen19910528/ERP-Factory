@@ -33,6 +33,13 @@ public sealed class LoginCommandHandler(
             throw new DomainException("ACCOUNT_TEMPORARILY_LOCKED", "This account is temporarily locked due to repeated failed login attempts. Try again later.");
         }
 
+        if (user is null)
+        {
+            // Equalize response time with the "user exists, wrong password" path: without this the missing-user
+            // branch skips the (deliberately expensive) Argon2id work and a timing probe can enumerate usernames.
+            _ = passwordHasher.Hash(request.Password);
+        }
+
         if (user is null || !user.VerifyPassword(request.Password, passwordHasher))
         {
             // A failed attempt must be persisted even though the request ultimately throws (account-lockout

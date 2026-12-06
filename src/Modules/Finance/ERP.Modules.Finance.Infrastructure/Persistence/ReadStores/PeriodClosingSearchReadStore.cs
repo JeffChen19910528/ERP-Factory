@@ -12,7 +12,7 @@ public sealed class PeriodClosingSearchReadStore(FinanceDbContext dbContext) : I
     public async Task<PagedResult<PeriodClosingDto>> SearchAsync(SearchPeriodClosingsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var items = dbContext.PeriodClosings.Include(p => p.Checklist).Where(p => p.CompanyId == query.CompanyId).AsQueryable();
+        var items = dbContext.PeriodClosings.AsNoTracking().Include(p => p.Checklist).Where(p => p.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalPeriodId.HasValue)
         {

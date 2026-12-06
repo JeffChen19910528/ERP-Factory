@@ -10,7 +10,7 @@ public sealed class BarcodeDefinitionSearchReadStore(BarcodeDbContext dbContext)
     public async Task<PagedResult<BarcodeDefinitionDto>> SearchAsync(SearchBarcodeDefinitionsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var definitions = dbContext.BarcodeDefinitions.Where(d => d.CompanyId == query.CompanyId).AsQueryable();
+        var definitions = dbContext.BarcodeDefinitions.AsNoTracking().Where(d => d.CompanyId == query.CompanyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(query.EntityType))
         {

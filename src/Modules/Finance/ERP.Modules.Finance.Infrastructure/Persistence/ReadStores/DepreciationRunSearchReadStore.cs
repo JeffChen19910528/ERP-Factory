@@ -12,7 +12,7 @@ public sealed class DepreciationRunSearchReadStore(FinanceDbContext dbContext) :
     public async Task<PagedResult<DepreciationRunDto>> SearchAsync(SearchDepreciationRunsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var runs = dbContext.DepreciationRuns.Include(r => r.Lines).Where(r => r.CompanyId == query.CompanyId).AsQueryable();
+        var runs = dbContext.DepreciationRuns.AsNoTracking().Include(r => r.Lines).Where(r => r.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalPeriodId.HasValue)
         {

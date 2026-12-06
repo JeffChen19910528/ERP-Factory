@@ -10,7 +10,7 @@ public sealed class PutAwayTaskSearchReadStore(WarehouseManagementDbContext dbCo
     public async Task<PagedResult<PutAwayTaskDto>> SearchAsync(SearchPutAwayTasksQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var tasks = dbContext.PutAwayTasks.Where(t => t.CompanyId == query.CompanyId).AsQueryable();
+        var tasks = dbContext.PutAwayTasks.AsNoTracking().Where(t => t.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.Status.HasValue)
         {

@@ -10,7 +10,7 @@ public sealed class StockTransferSearchReadStore(InventoryDbContext dbContext) :
     public async Task<PagedResult<StockTransferDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.StockTransfers.Include(t => t.Lines).Where(t => t.CompanyId == companyId).AsQueryable();
+        var query = dbContext.StockTransfers.AsNoTracking().Include(t => t.Lines).Where(t => t.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

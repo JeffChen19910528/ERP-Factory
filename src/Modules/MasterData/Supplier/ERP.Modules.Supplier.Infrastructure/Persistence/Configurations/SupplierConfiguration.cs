@@ -31,6 +31,8 @@ public sealed class SupplierConfiguration : IEntityTypeConfiguration<SupplierEnt
 
         builder.HasIndex(s => new { s.CompanyId, s.Code }).IsUnique().HasDatabaseName("UX_Supplier_Company_Code");
         builder.HasIndex(s => s.TenantId).HasDatabaseName("IX_Supplier_TenantId");
+        // Backs the default list sort (ORDER BY Name) per company - without it every page is a full sort of the company's rows.
+        builder.HasIndex(s => new { s.CompanyId, s.Name }).HasDatabaseName("IX_Supplier_Company_Name");
         builder.HasIndex(s => s.Status).HasDatabaseName("IX_Supplier_Status");
 
         builder.HasQueryFilter(s => s.DeletedAt == null);

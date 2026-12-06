@@ -11,7 +11,7 @@ public sealed class InventoryTransactionSearchReadStore(InventoryDbContext dbCon
         Guid companyId, PagedQueryParameters parameters, Guid? productId, Guid? warehouseId, string? referenceType,
         Guid? referenceId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.InventoryTransactions.Where(t => t.CompanyId == companyId).AsQueryable();
+        var query = dbContext.InventoryTransactions.AsNoTracking().Where(t => t.CompanyId == companyId).AsQueryable();
 
         if (productId.HasValue)
         {

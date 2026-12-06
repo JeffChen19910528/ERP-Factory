@@ -10,7 +10,7 @@ public sealed class RfScanCommandSearchReadStore(RfDeviceDbContext dbContext) : 
     public async Task<PagedResult<RfScanCommandDto>> SearchAsync(SearchScanCommandsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var commands = dbContext.RfScanCommands.Include(c => c.ParsedFields).Where(c => c.CompanyId == query.CompanyId).AsQueryable();
+        var commands = dbContext.RfScanCommands.AsNoTracking().Include(c => c.ParsedFields).Where(c => c.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.DeviceId.HasValue)
         {

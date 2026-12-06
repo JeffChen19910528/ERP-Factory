@@ -25,7 +25,7 @@ public static class DependencyInjection
 
             busConfigurator.UsingRabbitMq((context, factoryConfigurator) =>
             {
-                factoryConfigurator.Host(rabbitMqOptions.Host, rabbitMqOptions.VirtualHost, hostConfigurator =>
+                factoryConfigurator.Host(rabbitMqOptions.Host, rabbitMqOptions.Port, rabbitMqOptions.VirtualHost, hostConfigurator =>
                 {
                     hostConfigurator.Username(rabbitMqOptions.Username);
                     hostConfigurator.Password(rabbitMqOptions.Password);

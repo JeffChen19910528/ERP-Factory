@@ -1,3 +1,5 @@
+using ERP.BuildingBlocks.Persistence;
+using ERP.SharedKernel.Context;
 using Microsoft.EntityFrameworkCore;
 using AccountEntity = global::ERP.Modules.Finance.Domain.Accounts.Account;
 using BudgetDefinitionEntity = global::ERP.Modules.Finance.Domain.Budget.BudgetDefinition;
@@ -32,7 +34,8 @@ using TaxSettlementEntity = global::ERP.Modules.Finance.Domain.TaxPosting.TaxSet
 
 namespace ERP.Modules.Finance.Infrastructure.Persistence;
 
-public sealed class FinanceDbContext(DbContextOptions<FinanceDbContext> options) : DbContext(options)
+public sealed class FinanceDbContext(DbContextOptions<FinanceDbContext> options, ICurrentUserContext? currentUser = null)
+    : TenantScopedDbContext(options, currentUser)
 {
     public DbSet<AccountEntity> Accounts => Set<AccountEntity>();
 
@@ -98,6 +101,7 @@ public sealed class FinanceDbContext(DbContextOptions<FinanceDbContext> options)
     {
         modelBuilder.HasDefaultSchema("finance");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(FinanceDbContext).Assembly);
+        ApplyTenantIsolation(modelBuilder);
         base.OnModelCreating(modelBuilder);
     }
 }

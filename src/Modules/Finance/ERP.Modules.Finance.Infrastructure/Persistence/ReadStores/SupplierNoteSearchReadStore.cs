@@ -13,7 +13,7 @@ public sealed class SupplierNoteSearchReadStore(FinanceDbContext dbContext) : IS
     public async Task<PagedResult<SupplierNoteDto>> SearchAsync(SearchSupplierNotesQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var notes = dbContext.SupplierNotes.Include(n => n.Lines).Where(n => n.CompanyId == query.CompanyId).AsQueryable();
+        var notes = dbContext.SupplierNotes.AsNoTracking().Include(n => n.Lines).Where(n => n.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.SupplierInvoiceId.HasValue)
         {

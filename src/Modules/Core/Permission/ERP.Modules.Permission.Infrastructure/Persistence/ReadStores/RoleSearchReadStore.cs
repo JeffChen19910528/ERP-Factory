@@ -12,7 +12,7 @@ public sealed class RoleSearchReadStore(PermissionDbContext dbContext) : IRoleSe
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Roles.Where(r => r.TenantId == tenantId).AsQueryable();
+        var query = dbContext.Roles.AsNoTracking().Where(r => r.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

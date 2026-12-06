@@ -22,10 +22,11 @@ public sealed class GetTrialBalanceQueryHandler(ILedgerBalanceRepository ledgerB
         var balances = await ledgerBalanceRepository.GetByFiscalPeriodAsync(companyId, request.FiscalPeriodId, null, cancellationToken);
 
         var rows = new List<TrialBalanceRowDto>();
+        var accounts = await accountRepository.GetByIdsAsync(balances.Select(b => b.AccountId).ToList(), cancellationToken);
+
         foreach (var balance in balances)
         {
-            var account = await accountRepository.GetByIdAsync(balance.AccountId, cancellationToken);
-            if (account is null)
+            if (!accounts.TryGetValue(balance.AccountId, out var account))
             {
                 continue;
             }

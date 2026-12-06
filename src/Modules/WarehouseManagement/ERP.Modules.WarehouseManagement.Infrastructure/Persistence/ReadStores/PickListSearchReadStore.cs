@@ -11,7 +11,7 @@ public sealed class PickListSearchReadStore(WarehouseManagementDbContext dbConte
     public async Task<PagedResult<PickListDto>> SearchAsync(SearchPickListsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var pickLists = dbContext.PickLists.Include(p => p.Lines).Where(p => p.CompanyId == query.CompanyId).AsQueryable();
+        var pickLists = dbContext.PickLists.AsNoTracking().Include(p => p.Lines).Where(p => p.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.Status.HasValue)
         {

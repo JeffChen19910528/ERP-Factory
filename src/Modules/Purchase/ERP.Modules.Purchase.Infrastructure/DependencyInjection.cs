@@ -56,43 +56,43 @@ public static class DependencyInjection
         services.AddScoped<IPurchaseReturnSearchReadStore, PurchaseReturnSearchReadStore>();
         services.AddScoped<IPurchaseReturnNumberGenerator, PurchaseReturnNumberGenerator>();
 
-        services.AddHttpClient<IDepartmentValidationService, HttpDepartmentValidationService>((provider, client) =>
+        services.AddHttpClient<IDepartmentValidationService, HttpDepartmentValidationService>("Purchase.IDepartmentValidationService", (provider, client) =>
         {
             var baseUrl = configuration["InternalApi:BaseUrl"] ?? "http://localhost:5000";
             client.BaseAddress = new Uri(baseUrl);
         });
 
-        services.AddHttpClient<IProductValidationService, HttpProductValidationService>((provider, client) =>
+        services.AddHttpClient<IProductValidationService, HttpProductValidationService>("Purchase.IProductValidationService", (provider, client) =>
         {
             var baseUrl = configuration["InternalApi:BaseUrl"] ?? "http://localhost:5000";
             client.BaseAddress = new Uri(baseUrl);
         });
 
-        services.AddHttpClient<IWarehouseValidationService, HttpWarehouseValidationService>((provider, client) =>
+        services.AddHttpClient<IWarehouseValidationService, HttpWarehouseValidationService>("Purchase.IWarehouseValidationService", (provider, client) =>
         {
             var baseUrl = configuration["InternalApi:BaseUrl"] ?? "http://localhost:5000";
             client.BaseAddress = new Uri(baseUrl);
         });
 
-        services.AddHttpClient<ISupplierValidationService, HttpSupplierValidationService>((provider, client) =>
+        services.AddHttpClient<ISupplierValidationService, HttpSupplierValidationService>("Purchase.ISupplierValidationService", (provider, client) =>
         {
             var baseUrl = configuration["InternalApi:BaseUrl"] ?? "http://localhost:5000";
             client.BaseAddress = new Uri(baseUrl);
         });
 
-        services.AddHttpClient<IWorkflowService, HttpWorkflowService>((provider, client) =>
+        services.AddHttpClient<IWorkflowService, HttpWorkflowService>("Purchase.IWorkflowService", (provider, client) =>
         {
             var baseUrl = configuration["InternalApi:BaseUrl"] ?? "http://localhost:5000";
             client.BaseAddress = new Uri(baseUrl);
         });
 
-        services.AddHttpClient<ICurrencyValidationService, HttpCurrencyValidationService>((provider, client) =>
+        services.AddHttpClient<ICurrencyValidationService, HttpCurrencyValidationService>("Purchase.ICurrencyValidationService", (provider, client) =>
         {
             var baseUrl = configuration["InternalApi:BaseUrl"] ?? "http://localhost:5000";
             client.BaseAddress = new Uri(baseUrl);
         });
 
-        services.AddHttpClient<ITaxProfileService, HttpTaxProfileService>((provider, client) =>
+        services.AddHttpClient<ITaxProfileService, HttpTaxProfileService>("Purchase.ITaxProfileService", (provider, client) =>
         {
             var baseUrl = configuration["InternalApi:BaseUrl"] ?? "http://localhost:5000";
             client.BaseAddress = new Uri(baseUrl);

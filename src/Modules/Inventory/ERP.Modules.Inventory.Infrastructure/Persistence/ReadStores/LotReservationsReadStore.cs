@@ -16,7 +16,7 @@ public sealed class LotReservationsReadStore(InventoryDbContext dbContext) : ILo
         // Allocations collection with a parent-property projection - the latter requires the SQL APPLY
         // operator, which SQLite (this test suite's provider) does not support; SQL Server would support
         // it, but this shape works identically on both without relying on provider-specific capability.
-        var reservations = await dbContext.Reservations
+        var reservations = await dbContext.Reservations.AsNoTracking()
             .Where(r => r.CompanyId == companyId && r.Allocations.Any(a => a.ProductId == productId && a.LotNumber == lotNumber))
             .ToListAsync(cancellationToken);
 

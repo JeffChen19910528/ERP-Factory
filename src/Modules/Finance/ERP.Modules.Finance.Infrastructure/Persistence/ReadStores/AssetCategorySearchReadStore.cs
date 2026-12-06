@@ -12,7 +12,7 @@ public sealed class AssetCategorySearchReadStore(FinanceDbContext dbContext) : I
     public async Task<PagedResult<AssetCategoryDto>> SearchAsync(SearchAssetCategoriesQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var categories = dbContext.AssetCategories.Where(c => c.CompanyId == query.CompanyId).AsQueryable();
+        var categories = dbContext.AssetCategories.AsNoTracking().Where(c => c.CompanyId == query.CompanyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(query.Status) && Enum.TryParse<AssetCategoryStatus>(query.Status, true, out var status))
         {

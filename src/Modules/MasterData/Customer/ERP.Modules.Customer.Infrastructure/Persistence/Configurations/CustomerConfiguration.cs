@@ -33,6 +33,8 @@ public sealed class CustomerConfiguration : IEntityTypeConfiguration<CustomerEnt
 
         builder.HasIndex(c => new { c.CompanyId, c.Code }).IsUnique().HasDatabaseName("UX_Customer_Company_Code");
         builder.HasIndex(c => c.TenantId).HasDatabaseName("IX_Customer_TenantId");
+        // Backs the default list sort (ORDER BY Name) per company - without it every page is a full sort of the company's rows.
+        builder.HasIndex(c => new { c.CompanyId, c.Name }).HasDatabaseName("IX_Customer_Company_Name");
         builder.HasIndex(c => c.Status).HasDatabaseName("IX_Customer_Status");
 
         builder.HasQueryFilter(c => c.DeletedAt == null);

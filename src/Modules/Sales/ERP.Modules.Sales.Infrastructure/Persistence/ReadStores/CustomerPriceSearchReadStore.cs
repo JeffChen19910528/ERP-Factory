@@ -12,7 +12,7 @@ public sealed class CustomerPriceSearchReadStore(SalesDbContext dbContext) : ICu
         Guid companyId, PagedQueryParameters parameters, string? status, Guid? customerId, Guid? productId,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.CustomerPrices.Where(c => c.CompanyId == companyId).AsQueryable();
+        var query = dbContext.CustomerPrices.AsNoTracking().Where(c => c.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<CustomerPriceStatus>(status, ignoreCase: true, out var parsedStatus))
         {

@@ -11,7 +11,7 @@ public sealed class BatchAvailabilityReadStore(InventoryDbContext dbContext) : I
 {
     public async Task<BatchAvailabilityDto> GetAvailabilityAsync(Guid companyId, Guid productId, string batchNumber, CancellationToken cancellationToken = default)
     {
-        var stockItems = await dbContext.StockItems
+        var stockItems = await dbContext.StockItems.AsNoTracking()
             .Where(s => s.CompanyId == companyId && s.ProductId == productId && s.BatchNumber == batchNumber)
             .ToListAsync(cancellationToken);
 

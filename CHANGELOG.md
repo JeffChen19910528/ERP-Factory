@@ -2,6 +2,10 @@
 
 All notable changes to this platform are recorded here, per docs/product/ROADMAP.md ("Update CHANGELOG.md after every phase").
 
+## Security & performance assessment (2026-12-06)
+
+See `docs/security/assessment-2026-12.md`: tenant isolation (global query filter), composite unit of work (fixes lost writes outside Finance), host startup fixes, JWT key validation, dependency CVE pins, storage path hardening, timing-safe login, read-side indexes/AsNoTracking/N+1 fixes.
+
 ## Phase 1 — Core Platform (2026-07-11)
 
 Built per the Phase 1 scope in docs/product/ROADMAP.md, restricted to the 6 modules explicitly requested: **Identity, Permission, Role, Company, Department, Organization, Workflow, Notification, Audit**. Sales/Purchase/Inventory (Phase 3+) were explicitly excluded from this pass.

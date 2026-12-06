@@ -9,7 +9,7 @@ public sealed class ApprovalDashboardReadStore(SalesDbContext dbContext) : IAppr
 {
     public async Task<ApprovalDashboardDto> GetAsync(Guid companyId, CancellationToken cancellationToken = default)
     {
-        var approvals = dbContext.SalesOrderApprovals.Where(a => a.CompanyId == companyId);
+        var approvals = dbContext.SalesOrderApprovals.AsNoTracking().Where(a => a.CompanyId == companyId);
 
         var pendingCount = await approvals.CountAsync(a => a.Status == SalesOrderApprovalStatus.Pending, cancellationToken);
         var approvedCount = await approvals.CountAsync(a => a.Status == SalesOrderApprovalStatus.Approved, cancellationToken);

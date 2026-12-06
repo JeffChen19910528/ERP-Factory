@@ -12,7 +12,7 @@ public sealed class WarehouseSearchReadStore(WarehouseDbContext dbContext) : IWa
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Warehouses.Where(w => w.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Warehouses.AsNoTracking().Where(w => w.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

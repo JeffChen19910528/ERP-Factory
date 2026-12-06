@@ -1,4 +1,6 @@
 using ERP.Modules.Inventory.Infrastructure.Persistence.Sequences;
+using ERP.BuildingBlocks.Persistence;
+using ERP.SharedKernel.Context;
 using Microsoft.EntityFrameworkCore;
 using StockItemEntity = global::ERP.Modules.Inventory.Domain.Stock.StockItem;
 using InventoryReservationEntity = global::ERP.Modules.Inventory.Domain.Reservations.InventoryReservation;
@@ -15,7 +17,8 @@ using CostAdjustmentEntity = global::ERP.Modules.Inventory.Domain.Costing.CostAd
 
 namespace ERP.Modules.Inventory.Infrastructure.Persistence;
 
-public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> options) : DbContext(options)
+public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> options, ICurrentUserContext? currentUser = null)
+    : TenantScopedDbContext(options, currentUser)
 {
     public DbSet<LotEntity> Lots => Set<LotEntity>();
 
@@ -51,6 +54,7 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
     {
         modelBuilder.HasDefaultSchema("inventory");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(InventoryDbContext).Assembly);
+        ApplyTenantIsolation(modelBuilder);
         base.OnModelCreating(modelBuilder);
     }
 }

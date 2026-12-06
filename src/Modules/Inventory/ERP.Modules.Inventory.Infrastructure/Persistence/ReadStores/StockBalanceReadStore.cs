@@ -12,7 +12,7 @@ public sealed class StockBalanceReadStore(InventoryDbContext dbContext) : IStock
 {
     public async Task<StockBalanceDto> GetBalanceAsync(Guid companyId, Guid productId, Guid warehouseId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.StockItems.Where(s => s.CompanyId == companyId && s.ProductId == productId && s.WarehouseId == warehouseId);
+        var query = dbContext.StockItems.AsNoTracking().Where(s => s.CompanyId == companyId && s.ProductId == productId && s.WarehouseId == warehouseId);
 
         var onHand = await query.SumAsync(s => s.OnHandQuantity, cancellationToken);
         var reserved = await query.SumAsync(s => s.ReservedQuantity, cancellationToken);

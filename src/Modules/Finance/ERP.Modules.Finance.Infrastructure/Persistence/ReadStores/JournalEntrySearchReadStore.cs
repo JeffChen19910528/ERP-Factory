@@ -13,7 +13,7 @@ public sealed class JournalEntrySearchReadStore(FinanceDbContext dbContext) : IJ
     public async Task<PagedResult<JournalEntryDto>> SearchAsync(SearchJournalEntriesQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var entries = dbContext.JournalEntries.Include(e => e.Lines).Where(e => e.CompanyId == query.CompanyId).AsQueryable();
+        var entries = dbContext.JournalEntries.AsNoTracking().Include(e => e.Lines).Where(e => e.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalPeriodId.HasValue)
         {

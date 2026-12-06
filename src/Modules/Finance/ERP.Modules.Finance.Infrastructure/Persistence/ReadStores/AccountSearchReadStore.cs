@@ -10,7 +10,7 @@ public sealed class AccountSearchReadStore(FinanceDbContext dbContext) : IAccoun
     public async Task<PagedResult<AccountDto>> SearchAsync(SearchAccountsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var accounts = dbContext.Accounts.Where(a => a.CompanyId == query.CompanyId).AsQueryable();
+        var accounts = dbContext.Accounts.AsNoTracking().Where(a => a.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.ParentAccountId.HasValue)
         {

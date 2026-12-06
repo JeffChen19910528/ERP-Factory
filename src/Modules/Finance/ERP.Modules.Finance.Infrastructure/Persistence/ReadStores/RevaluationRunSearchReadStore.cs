@@ -13,7 +13,7 @@ public sealed class RevaluationRunSearchReadStore(FinanceDbContext dbContext) : 
     public async Task<PagedResult<RevaluationRunDto>> SearchAsync(SearchRevaluationRunsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var runs = dbContext.RevaluationRuns.Include(r => r.Results).Where(r => r.CompanyId == query.CompanyId).AsQueryable();
+        var runs = dbContext.RevaluationRuns.AsNoTracking().Include(r => r.Results).Where(r => r.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalPeriodId.HasValue)
         {

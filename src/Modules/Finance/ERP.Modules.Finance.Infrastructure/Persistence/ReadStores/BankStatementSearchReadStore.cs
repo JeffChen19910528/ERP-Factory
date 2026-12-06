@@ -11,7 +11,7 @@ public sealed class BankStatementSearchReadStore(FinanceDbContext dbContext) : I
     public async Task<PagedResult<BankStatementDto>> SearchAsync(SearchBankStatementsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var statements = dbContext.BankStatements.Include(s => s.Lines).Where(s => s.CompanyId == query.CompanyId).AsQueryable();
+        var statements = dbContext.BankStatements.AsNoTracking().Include(s => s.Lines).Where(s => s.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.BankAccountId.HasValue)
         {

@@ -11,7 +11,7 @@ public sealed class PurchaseOrderSearchReadStore(PurchaseDbContext dbContext) : 
     public async Task<PagedResult<PurchaseOrderDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, Guid? supplierId, Guid? sourceSupplierQuotationId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.PurchaseOrders.Include(o => o.Lines).Where(o => o.CompanyId == companyId).AsQueryable();
+        var query = dbContext.PurchaseOrders.AsNoTracking().Include(o => o.Lines).Where(o => o.CompanyId == companyId).AsQueryable();
 
         if (supplierId.HasValue)
         {
@@ -63,7 +63,7 @@ public sealed class PurchaseOrderSearchReadStore(PurchaseDbContext dbContext) : 
             return new Dictionary<Guid, decimal>();
         }
 
-        var totals = await dbContext.PurchaseOrders
+        var totals = await dbContext.PurchaseOrders.AsNoTracking()
             .Where(o => o.Status != PurchaseOrderStatus.Cancelled)
             .SelectMany(o => o.Lines)
             .Where(l => l.SourceSupplierQuotationLineId != null && supplierQuotationLineIds.Contains(l.SourceSupplierQuotationLineId!.Value))

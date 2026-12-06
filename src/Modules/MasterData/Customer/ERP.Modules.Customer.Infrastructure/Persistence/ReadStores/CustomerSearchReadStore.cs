@@ -12,7 +12,7 @@ public sealed class CustomerSearchReadStore(CustomerDbContext dbContext) : ICust
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Customers.Where(c => c.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Customers.AsNoTracking().Where(c => c.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

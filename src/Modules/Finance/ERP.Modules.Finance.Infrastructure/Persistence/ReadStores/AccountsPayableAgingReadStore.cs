@@ -14,11 +14,11 @@ public sealed class AccountsPayableAgingReadStore(FinanceDbContext dbContext) : 
 {
     public async Task<AccountsPayableAgingDto> GetAsync(GetAccountsPayableAgingQuery query, CancellationToken cancellationToken = default)
     {
-        var invoices = await dbContext.SupplierInvoices
+        var invoices = await dbContext.SupplierInvoices.AsNoTracking()
             .Where(i => i.CompanyId == query.CompanyId && i.Status == SupplierInvoiceStatus.Approved)
             .ToListAsync(cancellationToken);
 
-        var notes = await dbContext.SupplierNotes
+        var notes = await dbContext.SupplierNotes.AsNoTracking()
             .Where(n => n.CompanyId == query.CompanyId && n.Status == SupplierNoteStatus.Approved)
             .ToListAsync(cancellationToken);
 

@@ -10,7 +10,7 @@ public sealed class RfqSearchReadStore(PurchaseDbContext dbContext) : IRfqSearch
 {
     public async Task<PagedResult<RfqDto>> SearchAsync(Guid companyId, PagedQueryParameters parameters, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Rfqs
+        var query = dbContext.Rfqs.AsNoTracking()
             .Include(r => r.Lines)
             .Include(r => r.SourceRequests)
             .Include(r => r.Suppliers)

@@ -12,7 +12,7 @@ public sealed class LotHistoryReadStore(InventoryDbContext dbContext) : ILotHist
     public async Task<IReadOnlyCollection<InventoryTransactionDto>> GetHistoryAsync(
         Guid companyId, Guid productId, string lotNumber, CancellationToken cancellationToken = default)
     {
-        var transactions = await dbContext.InventoryTransactions
+        var transactions = await dbContext.InventoryTransactions.AsNoTracking()
             .Where(t => t.CompanyId == companyId && t.ProductId == productId && t.LotNumber == lotNumber)
             .OrderBy(t => t.TransactionDate)
             .ToListAsync(cancellationToken);

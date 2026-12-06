@@ -12,7 +12,7 @@ public sealed class TaxProfileSearchReadStore(TaxDbContext dbContext) : ITaxProf
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.TaxProfiles.Where(t => t.CompanyId == companyId).AsQueryable();
+        var query = dbContext.TaxProfiles.AsNoTracking().Where(t => t.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

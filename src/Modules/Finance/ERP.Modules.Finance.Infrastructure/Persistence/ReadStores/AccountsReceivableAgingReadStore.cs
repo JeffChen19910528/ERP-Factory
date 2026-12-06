@@ -15,11 +15,11 @@ public sealed class AccountsReceivableAgingReadStore(FinanceDbContext dbContext)
 {
     public async Task<AccountsReceivableAgingDto> GetAsync(GetAccountsReceivableAgingQuery query, CancellationToken cancellationToken = default)
     {
-        var invoices = await dbContext.CustomerInvoices
+        var invoices = await dbContext.CustomerInvoices.AsNoTracking()
             .Where(i => i.CompanyId == query.CompanyId && i.Status == CustomerInvoiceStatus.Approved)
             .ToListAsync(cancellationToken);
 
-        var notes = await dbContext.CustomerNotes
+        var notes = await dbContext.CustomerNotes.AsNoTracking()
             .Where(n => n.CompanyId == query.CompanyId && n.Status == CustomerNoteStatus.Approved)
             .ToListAsync(cancellationToken);
 

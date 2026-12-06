@@ -11,7 +11,7 @@ public sealed class InvoiceRequestSearchReadStore(SalesDbContext dbContext) : II
     public async Task<PagedResult<InvoiceRequestDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, string? status, Guid? customerId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.InvoiceRequests.Where(r => r.CompanyId == companyId).AsQueryable();
+        var query = dbContext.InvoiceRequests.AsNoTracking().Where(r => r.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<InvoiceRequestStatus>(status, ignoreCase: true, out var parsedStatus))
         {

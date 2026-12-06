@@ -12,7 +12,7 @@ public sealed class UserSearchReadStore(IdentityDbContext dbContext) : IUserSear
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Users.Where(u => u.TenantId == tenantId).AsQueryable();
+        var query = dbContext.Users.AsNoTracking().Where(u => u.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

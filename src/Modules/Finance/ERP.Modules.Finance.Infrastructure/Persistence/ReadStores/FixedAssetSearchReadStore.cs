@@ -12,7 +12,7 @@ public sealed class FixedAssetSearchReadStore(FinanceDbContext dbContext) : IFix
     public async Task<PagedResult<FixedAssetDto>> SearchAsync(SearchFixedAssetsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var assets = dbContext.FixedAssets.Where(a => a.CompanyId == query.CompanyId).AsQueryable();
+        var assets = dbContext.FixedAssets.AsNoTracking().Where(a => a.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.AssetCategoryId.HasValue)
         {

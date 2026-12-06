@@ -10,7 +10,7 @@ public sealed class LotAvailabilityReadStore(InventoryDbContext dbContext) : ILo
 {
     public async Task<LotAvailabilityDto> GetAvailabilityAsync(Guid companyId, Guid productId, string lotNumber, CancellationToken cancellationToken = default)
     {
-        var stockItems = await dbContext.StockItems
+        var stockItems = await dbContext.StockItems.AsNoTracking()
             .Where(s => s.CompanyId == companyId && s.ProductId == productId && s.LotNumber == lotNumber)
             .ToListAsync(cancellationToken);
 

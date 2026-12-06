@@ -13,13 +13,13 @@ public sealed class InventoryDashboardReadStore(InventoryDbContext dbContext) : 
 
     public async Task<InventoryDashboardDto> GetAsync(Guid companyId, CancellationToken cancellationToken = default)
     {
-        var stockItems = dbContext.StockItems.Where(s => s.CompanyId == companyId);
+        var stockItems = dbContext.StockItems.AsNoTracking().Where(s => s.CompanyId == companyId);
 
         var totalOnHand = await stockItems.SumAsync(s => s.OnHandQuantity, cancellationToken);
         var totalReserved = await stockItems.SumAsync(s => s.ReservedQuantity, cancellationToken);
         var totalAvailable = totalOnHand - totalReserved;
 
-        var reservations = dbContext.Reservations.Where(r => r.CompanyId == companyId);
+        var reservations = dbContext.Reservations.AsNoTracking().Where(r => r.CompanyId == companyId);
 
         var activeCount = await reservations.CountAsync(r => ActiveStatuses.Contains(r.Status), cancellationToken);
         var partiallyReservedCount = await reservations.CountAsync(r => r.Status == InventoryReservationStatus.PartiallyReserved, cancellationToken);

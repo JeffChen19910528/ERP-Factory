@@ -18,6 +18,7 @@ public sealed class FileSystemReportResultStorage(IOptions<ReportingStorageOptio
 
     public async Task<string> SaveAsync(Guid tenantId, Guid executionId, string fileName, byte[] content, string contentType, CancellationToken cancellationToken = default)
     {
+        fileName = Path.GetFileName(fileName); // strip any directory segments (path traversal)
         var directory = Path.Combine(_rootPath, tenantId.ToString("N"), executionId.ToString("N"));
         Directory.CreateDirectory(directory);
 
@@ -33,7 +34,13 @@ public sealed class FileSystemReportResultStorage(IOptions<ReportingStorageOptio
 
     public async Task<ReportResultFile> ReadAsync(string reference, CancellationToken cancellationToken = default)
     {
-        var directory = Path.Combine(_rootPath, reference);
+        var root = Path.GetFullPath(_rootPath);
+        var directory = Path.GetFullPath(Path.Combine(root, reference));
+        if (!directory.StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new EntityNotFoundException("ReportResultFile", reference);
+        }
+
         var metadataPath = Path.Combine(directory, "metadata.json");
 
         if (!File.Exists(metadataPath))
@@ -44,7 +51,7 @@ public sealed class FileSystemReportResultStorage(IOptions<ReportingStorageOptio
         var metadata = JsonSerializer.Deserialize<StoredFileMetadata>(await File.ReadAllTextAsync(metadataPath, cancellationToken))
             ?? throw new EntityNotFoundException("ReportResultFile", reference);
 
-        var content = await File.ReadAllBytesAsync(Path.Combine(directory, metadata.FileName), cancellationToken);
+        var content = await File.ReadAllBytesAsync(Path.Combine(directory, Path.GetFileName(metadata.FileName)), cancellationToken);
 
         return new ReportResultFile(content, metadata.ContentType, metadata.FileName);
     }

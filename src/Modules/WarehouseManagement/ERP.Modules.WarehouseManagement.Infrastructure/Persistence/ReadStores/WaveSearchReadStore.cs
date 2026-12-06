@@ -11,7 +11,7 @@ public sealed class WaveSearchReadStore(WarehouseManagementDbContext dbContext) 
     public async Task<PagedResult<WaveDto>> SearchAsync(SearchWavesQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var waves = dbContext.Waves.Include(w => w.Lines).Where(w => w.CompanyId == query.CompanyId).AsQueryable();
+        var waves = dbContext.Waves.AsNoTracking().Include(w => w.Lines).Where(w => w.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.Status.HasValue)
         {

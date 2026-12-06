@@ -12,7 +12,7 @@ public sealed class PriceListSearchReadStore(PriceListDbContext dbContext) : IPr
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.PriceLists.Where(p => p.CompanyId == companyId).AsQueryable();
+        var query = dbContext.PriceLists.AsNoTracking().Where(p => p.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

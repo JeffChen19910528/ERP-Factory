@@ -10,7 +10,7 @@ public sealed class RfDeviceSearchReadStore(RfDeviceDbContext dbContext) : IRfDe
     public async Task<PagedResult<RfDeviceDto>> SearchAsync(SearchDevicesQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var devices = dbContext.RfDevices.Where(d => d.CompanyId == query.CompanyId).AsQueryable();
+        var devices = dbContext.RfDevices.AsNoTracking().Where(d => d.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.DeviceType.HasValue)
         {

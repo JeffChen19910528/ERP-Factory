@@ -13,7 +13,7 @@ public sealed class BatchReservationsReadStore(InventoryDbContext dbContext) : I
     public async Task<IReadOnlyCollection<BatchReservationDto>> GetReservationsAsync(
         Guid companyId, Guid productId, string batchNumber, CancellationToken cancellationToken = default)
     {
-        var reservations = await dbContext.Reservations
+        var reservations = await dbContext.Reservations.AsNoTracking()
             .Where(r => r.CompanyId == companyId && r.Allocations.Any(a => a.ProductId == productId && a.BatchNumber == batchNumber))
             .ToListAsync(cancellationToken);
 

@@ -14,7 +14,7 @@ public sealed class BudgetDefinitionSearchReadStore(FinanceDbContext dbContext) 
         SearchBudgetDefinitionsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var definitions = dbContext.BudgetDefinitions
+        var definitions = dbContext.BudgetDefinitions.AsNoTracking()
             .Include(d => d.Versions)
             .ThenInclude(v => v.Lines)
             .Where(d => d.CompanyId == query.CompanyId)

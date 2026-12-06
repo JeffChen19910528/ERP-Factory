@@ -14,14 +14,14 @@ public sealed class CustomerStatementReadStore(FinanceDbContext dbContext) : ICu
 {
     public async Task<CustomerStatementDto> GetAsync(GetCustomerStatementQuery query, CancellationToken cancellationToken = default)
     {
-        var invoices = await dbContext.CustomerInvoices
+        var invoices = await dbContext.CustomerInvoices.AsNoTracking()
             .Where(i => i.CompanyId == query.CompanyId && i.CustomerId == query.CustomerId && i.Status == CustomerInvoiceStatus.Approved
                 && i.InvoiceDate >= query.DateFrom && i.InvoiceDate <= query.DateTo)
             .ToListAsync(cancellationToken);
 
         var invoiceIds = invoices.Select(i => i.Id).ToList();
 
-        var notes = await dbContext.CustomerNotes
+        var notes = await dbContext.CustomerNotes.AsNoTracking()
             .Where(n => n.CompanyId == query.CompanyId && n.Status == CustomerNoteStatus.Approved && invoiceIds.Contains(n.CustomerInvoiceId)
                 && n.PostingDate >= query.DateFrom && n.PostingDate <= query.DateTo)
             .ToListAsync(cancellationToken);

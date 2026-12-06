@@ -13,7 +13,7 @@ public sealed class PromotionSearchReadStore(SalesDbContext dbContext) : IPromot
         Guid companyId, PagedQueryParameters parameters, string? status, string? code, string? promotionType,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Promotions.Where(p => p.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Promotions.AsNoTracking().Where(p => p.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<PromotionStatus>(status, ignoreCase: true, out var parsedStatus))
         {

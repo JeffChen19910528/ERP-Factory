@@ -11,7 +11,7 @@ public sealed class PurchaseReturnSearchReadStore(PurchaseDbContext dbContext) :
     public async Task<PagedResult<PurchaseReturnDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, Guid? goodsReceiptId, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.PurchaseReturns.Include(r => r.Lines).Where(r => r.CompanyId == companyId).AsQueryable();
+        var query = dbContext.PurchaseReturns.AsNoTracking().Include(r => r.Lines).Where(r => r.CompanyId == companyId).AsQueryable();
 
         if (goodsReceiptId.HasValue)
         {
@@ -56,7 +56,7 @@ public sealed class PurchaseReturnSearchReadStore(PurchaseDbContext dbContext) :
             return new Dictionary<Guid, decimal>();
         }
 
-        var totals = await dbContext.PurchaseReturns
+        var totals = await dbContext.PurchaseReturns.AsNoTracking()
             .Where(r => r.Status != PurchaseReturnStatus.Cancelled)
             .SelectMany(r => r.Lines)
             .Where(l => goodsReceiptLineIds.Contains(l.SourceGoodsReceiptLineId))

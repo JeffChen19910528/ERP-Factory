@@ -14,7 +14,7 @@ public sealed class JournalRegisterReadStore(FinanceDbContext dbContext) : IJour
 {
     public async Task<JournalRegisterDto> GetAsync(GetJournalRegisterQuery query, CancellationToken cancellationToken = default)
     {
-        var entries = dbContext.JournalEntries.Include(e => e.Lines).Where(e => e.CompanyId == query.CompanyId).AsQueryable();
+        var entries = dbContext.JournalEntries.AsNoTracking().Include(e => e.Lines).Where(e => e.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.FiscalPeriodId.HasValue)
         {

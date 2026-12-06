@@ -13,7 +13,7 @@ public sealed class CashTransactionSearchReadStore(FinanceDbContext dbContext) :
     public async Task<PagedResult<CashTransactionDto>> SearchAsync(SearchCashTransactionsQuery query, CancellationToken cancellationToken = default)
     {
         var parameters = query.Parameters;
-        var transactions = dbContext.CashTransactions.Where(t => t.CompanyId == query.CompanyId).AsQueryable();
+        var transactions = dbContext.CashTransactions.AsNoTracking().Where(t => t.CompanyId == query.CompanyId).AsQueryable();
 
         if (query.CashAccountId.HasValue)
         {

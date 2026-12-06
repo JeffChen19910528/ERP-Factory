@@ -12,7 +12,7 @@ public sealed class CurrencySearchReadStore(CurrencyDbContext dbContext) : ICurr
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Currencies.Where(c => c.TenantId == tenantId).AsQueryable();
+        var query = dbContext.Currencies.AsNoTracking().Where(c => c.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

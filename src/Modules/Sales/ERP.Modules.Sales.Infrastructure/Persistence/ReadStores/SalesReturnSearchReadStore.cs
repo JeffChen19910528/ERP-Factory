@@ -9,7 +9,7 @@ public sealed class SalesReturnSearchReadStore(SalesDbContext dbContext) : ISale
 {
     public async Task<PagedResult<SalesReturnDto>> SearchAsync(Guid companyId, PagedQueryParameters parameters, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.SalesReturns.Where(r => r.CompanyId == companyId).AsQueryable();
+        var query = dbContext.SalesReturns.AsNoTracking().Where(r => r.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

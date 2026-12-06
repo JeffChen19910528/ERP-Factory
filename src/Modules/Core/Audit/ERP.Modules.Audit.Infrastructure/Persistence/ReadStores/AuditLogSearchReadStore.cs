@@ -15,7 +15,7 @@ public sealed class AuditLogSearchReadStore(AuditDbContext dbContext) : IAuditLo
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.AuditLogs.Where(a => a.TenantId == tenantId).AsQueryable();
+        var query = dbContext.AuditLogs.AsNoTracking().Where(a => a.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(moduleName))
         {

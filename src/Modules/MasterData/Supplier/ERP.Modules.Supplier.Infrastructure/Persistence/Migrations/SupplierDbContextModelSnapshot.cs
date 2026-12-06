@@ -117,6 +117,9 @@ namespace ERP.Modules.Supplier.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("UX_Supplier_Company_Code");
 
+                    b.HasIndex("CompanyId", "Name")
+                        .HasDatabaseName("IX_Supplier_Company_Name");
+
                     b.ToTable("Supplier", "master");
                 });
 

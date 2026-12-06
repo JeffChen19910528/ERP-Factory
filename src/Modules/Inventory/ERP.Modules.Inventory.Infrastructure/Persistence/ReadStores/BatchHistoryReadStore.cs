@@ -13,7 +13,7 @@ public sealed class BatchHistoryReadStore(InventoryDbContext dbContext) : IBatch
     public async Task<IReadOnlyCollection<InventoryTransactionDto>> GetHistoryAsync(
         Guid companyId, Guid productId, string batchNumber, CancellationToken cancellationToken = default)
     {
-        var transactions = await dbContext.InventoryTransactions
+        var transactions = await dbContext.InventoryTransactions.AsNoTracking()
             .Where(t => t.CompanyId == companyId && t.ProductId == productId && t.BatchNumber == batchNumber)
             .OrderBy(t => t.TransactionDate)
             .ToListAsync(cancellationToken);

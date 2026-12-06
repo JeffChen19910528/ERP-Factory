@@ -20,4 +20,15 @@ public sealed class AccountRepository(FinanceDbContext dbContext) : EfRepository
     public async Task<IReadOnlyList<AccountAggregate>> GetAllByCompanyAsync(Guid companyId, CancellationToken cancellationToken = default) =>
         await dbContext.Accounts.Where(a => a.CompanyId == companyId).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyDictionary<Guid, AccountAggregate>> GetByIdsAsync(
+        IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default)
+    {
+        if (ids.Count == 0)
+        {
+            return new Dictionary<Guid, AccountAggregate>();
+        }
+
+        var distinct = ids.Distinct().ToList();
+        return await dbContext.Accounts.AsNoTracking().Where(a => distinct.Contains(a.Id)).ToDictionaryAsync(a => a.Id, cancellationToken);
+    }
 }

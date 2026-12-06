@@ -10,7 +10,7 @@ public sealed class CashRegisterReadStore(FinanceDbContext dbContext) : ICashReg
 {
     public async Task<CashRegisterDto> GetAsync(GetCashRegisterQuery query, CancellationToken cancellationToken = default)
     {
-        var transactions = dbContext.CashTransactions
+        var transactions = dbContext.CashTransactions.AsNoTracking()
             .Where(t => t.CompanyId == query.CompanyId && t.Status == CashTransactionStatus.Posted)
             .AsQueryable();
 

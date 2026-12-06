@@ -1,3 +1,5 @@
+using ERP.BuildingBlocks.Persistence;
+using ERP.SharedKernel.Context;
 using Microsoft.EntityFrameworkCore;
 using QuotationEntity = global::ERP.Modules.Sales.Domain.Quotations.Quotation;
 using SalesOrderEntity = global::ERP.Modules.Sales.Domain.SalesOrders.SalesOrder;
@@ -13,7 +15,8 @@ using CommissionCalculationEntity = global::ERP.Modules.Sales.Domain.CommissionC
 
 namespace ERP.Modules.Sales.Infrastructure.Persistence;
 
-public sealed class SalesDbContext(DbContextOptions<SalesDbContext> options) : DbContext(options)
+public sealed class SalesDbContext(DbContextOptions<SalesDbContext> options, ICurrentUserContext? currentUser = null)
+    : TenantScopedDbContext(options, currentUser)
 {
     public DbSet<QuotationEntity> Quotations => Set<QuotationEntity>();
 
@@ -41,6 +44,7 @@ public sealed class SalesDbContext(DbContextOptions<SalesDbContext> options) : D
     {
         modelBuilder.HasDefaultSchema("sales");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(SalesDbContext).Assembly);
+        ApplyTenantIsolation(modelBuilder);
         base.OnModelCreating(modelBuilder);
     }
 }

@@ -12,7 +12,7 @@ public sealed class ProductSearchReadStore(ProductDbContext dbContext) : IProduc
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Products.Where(p => p.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Products.AsNoTracking().Where(p => p.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(parameters.Keyword))
         {

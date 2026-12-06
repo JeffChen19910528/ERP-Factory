@@ -1,6 +1,7 @@
 using ERP.BuildingBlocks.Api.Middleware;
 using ERP.BuildingBlocks.Caching;
 using ERP.BuildingBlocks.Messaging;
+using ERP.BuildingBlocks.Persistence;
 using ERP.BuildingBlocks.Observability;
 using ERP.BuildingBlocks.Security;
 using ERP.BuildingBlocks.Security.Cors;
@@ -34,7 +35,6 @@ using ERP.WebHost.Jobs;
 using ERP.WebHost.Scheduling;
 using Hangfire;
 using Hangfire.SqlServer;
-using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Serilog;
@@ -81,10 +81,35 @@ builder.Services.AddControllers()
     .AddApplicationPart(typeof(ERP.Modules.RfDevice.Api.Controllers.RfDevicesController).Assembly)
     .AddApplicationPart(typeof(ERP.Modules.Finance.Api.Controllers.AccountsController).Assembly);
 
+// Perf: compress JSON responses (HTTPS-safe because the API never reflects secrets next to attacker-controlled input).
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.MimeTypes = Microsoft.AspNetCore.ResponseCompression.ResponseCompressionDefaults.MimeTypes
+        .Concat(["application/json", "application/problem+json"]);
+});
+
+// Behind a reverse proxy/load balancer the rate limiter would otherwise see the proxy's IP for every caller.
+// Opt-in only (ForwardedHeaders:Enabled) so clients can never spoof X-Forwarded-For when directly exposed;
+// when enabled, set ForwardedHeaders:KnownProxies / KnownNetworks to restrict who may supply the header.
+if (builder.Configuration.GetValue("ForwardedHeaders:Enabled", false))
+{
+    builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor
+            | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto;
+        options.ForwardLimit = 1;
+        foreach (var proxy in builder.Configuration.GetSection("ForwardedHeaders:KnownProxies").Get<string[]>() ?? [])
+        {
+            options.KnownProxies.Add(System.Net.IPAddress.Parse(proxy));
+        }
+    });
+}
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddErpSecurity(builder.Configuration);
+builder.Services.AddErpSecurity(builder.Configuration, allowEphemeralDevelopmentKey: builder.Environment.IsDevelopment());
 
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddPermissionModule(builder.Configuration);
@@ -111,6 +136,10 @@ builder.Services.AddWarehouseManagementModule(builder.Configuration);
 builder.Services.AddBarcodeModule(builder.Configuration);
 builder.Services.AddRfDeviceModule(builder.Configuration);
 builder.Services.AddFinanceModule(builder.Configuration);
+
+// Every module registers its own IUnitOfWork; without this, DI hands every handler the LAST one (Finance's) and
+// every other module's SaveChangesAsync would silently persist nothing. Must run after all AddXxxModule calls.
+builder.Services.AddCompositeUnitOfWork();
 
 // --- Platform Hardening (PROGRESS.md Phase 3.4): new, additive cross-cutting infrastructure. ---
 // None of this replaces or is called by existing module business logic - see CHANGELOG.md's
@@ -142,6 +171,12 @@ builder.Services.AddHealthChecks()
 
 var app = builder.Build();
 
+if (app.Configuration.GetValue("ForwardedHeaders:Enabled", false))
+{
+    app.UseForwardedHeaders();
+}
+
+app.UseResponseCompression();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseMiddleware<SecurityHeadersMiddleware>();
 
@@ -167,21 +202,18 @@ app.UseRateLimiter();
 app.MapControllers();
 
 // Backward compatible: unfiltered aggregate view across every registered check (existing route, unchanged shape).
-app.MapHealthChecks("/health", new HealthCheckOptions
-{
-    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
-});
+// Anonymous probes get only the aggregate status ("Healthy"/"Degraded"/"Unhealthy"); the detailed JSON
+// (exception messages, connection targets) is an information-disclosure risk and is intentionally not exposed.
+app.MapHealthChecks("/health");
 
 // Kubernetes-style split: "ready" = dependencies (SQL Server/RabbitMQ/Redis) reachable; "live" = process itself is up.
 app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
-    Predicate = check => check.Tags.Contains("ready"),
-    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+    Predicate = check => check.Tags.Contains("ready")
 });
 app.MapHealthChecks("/health/live", new HealthCheckOptions
 {
-    Predicate = check => check.Tags.Contains("live"),
-    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+    Predicate = check => check.Tags.Contains("live")
 });
 
 app.MapErpObservability(); // Prometheus scrape endpoint: /metrics

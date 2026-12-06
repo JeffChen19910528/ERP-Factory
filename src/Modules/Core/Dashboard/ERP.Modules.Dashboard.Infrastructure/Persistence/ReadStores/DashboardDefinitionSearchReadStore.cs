@@ -15,7 +15,7 @@ public sealed class DashboardDefinitionSearchReadStore(DashboardDbContext dbCont
         PagedQueryParameters parameters,
         CancellationToken cancellationToken = default)
     {
-        var query = dbContext.DashboardDefinitions.Include(d => d.Widgets).Where(d => d.TenantId == tenantId).AsQueryable();
+        var query = dbContext.DashboardDefinitions.AsNoTracking().Include(d => d.Widgets).Where(d => d.TenantId == tenantId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(category))
         {

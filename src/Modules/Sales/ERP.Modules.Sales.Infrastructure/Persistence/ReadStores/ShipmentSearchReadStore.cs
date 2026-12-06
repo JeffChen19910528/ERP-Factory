@@ -10,7 +10,7 @@ public sealed class ShipmentSearchReadStore(SalesDbContext dbContext) : IShipmen
 {
     public async Task<PagedResult<ShipmentDto>> SearchAsync(Guid companyId, PagedQueryParameters parameters, string? status, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Shipments.Where(s => s.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Shipments.AsNoTracking().Where(s => s.CompanyId == companyId).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<ShipmentStatus>(status, ignoreCase: true, out var parsedStatus))
         {

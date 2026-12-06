@@ -120,6 +120,9 @@ namespace ERP.Modules.Customer.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("UX_Customer_Company_Code");
 
+                    b.HasIndex("CompanyId", "Name")
+                        .HasDatabaseName("IX_Customer_Company_Name");
+
                     b.ToTable("Customer", "master");
                 });
 

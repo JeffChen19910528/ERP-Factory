@@ -11,7 +11,7 @@ public sealed class SerialSearchReadStore(InventoryDbContext dbContext) : ISeria
     public async Task<PagedResult<SerialDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, Guid? productId, string? status, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Serials.Where(s => s.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Serials.AsNoTracking().Where(s => s.CompanyId == companyId).AsQueryable();
 
         if (productId.HasValue)
         {

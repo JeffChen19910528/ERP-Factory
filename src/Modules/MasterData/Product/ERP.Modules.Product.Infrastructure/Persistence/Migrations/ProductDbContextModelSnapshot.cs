@@ -108,6 +108,9 @@ namespace ERP.Modules.Product.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("UX_Product_Company_Code");
 
+                    b.HasIndex("CompanyId", "Name")
+                        .HasDatabaseName("IX_Product_Company_Name");
+
                     b.ToTable("Product", "master");
                 });
 

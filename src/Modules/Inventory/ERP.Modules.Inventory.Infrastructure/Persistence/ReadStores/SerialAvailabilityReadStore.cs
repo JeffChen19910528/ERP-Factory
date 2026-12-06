@@ -14,7 +14,7 @@ public sealed class SerialAvailabilityReadStore(InventoryDbContext dbContext) : 
 {
     public async Task<SerialAvailabilityDto> GetAvailabilityAsync(Guid companyId, Guid productId, string serialNumber, CancellationToken cancellationToken = default)
     {
-        var transactions = await dbContext.InventoryTransactions
+        var transactions = await dbContext.InventoryTransactions.AsNoTracking()
             .Where(t => t.CompanyId == companyId && t.ProductId == productId)
             .ToListAsync(cancellationToken);
 
@@ -22,7 +22,7 @@ public sealed class SerialAvailabilityReadStore(InventoryDbContext dbContext) : 
 
         var netQuantity = matching.Sum(t => t.Direction == InventoryTransactionDirection.In ? t.Quantity : -t.Quantity);
 
-        var reservations = await dbContext.Reservations
+        var reservations = await dbContext.Reservations.AsNoTracking()
             .Where(r => r.CompanyId == companyId && r.Allocations.Any(a => a.ProductId == productId))
             .ToListAsync(cancellationToken);
 

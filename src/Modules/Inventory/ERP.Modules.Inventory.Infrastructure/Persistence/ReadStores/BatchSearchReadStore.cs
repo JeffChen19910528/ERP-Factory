@@ -11,7 +11,7 @@ public sealed class BatchSearchReadStore(InventoryDbContext dbContext) : IBatchS
     public async Task<PagedResult<BatchDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, Guid? productId, string? status, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Batches.Where(b => b.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Batches.AsNoTracking().Where(b => b.CompanyId == companyId).AsQueryable();
 
         if (productId.HasValue)
         {

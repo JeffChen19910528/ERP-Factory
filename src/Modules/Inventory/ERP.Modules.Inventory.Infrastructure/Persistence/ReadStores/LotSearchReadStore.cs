@@ -11,7 +11,7 @@ public sealed class LotSearchReadStore(InventoryDbContext dbContext) : ILotSearc
     public async Task<PagedResult<LotDto>> SearchAsync(
         Guid companyId, PagedQueryParameters parameters, Guid? productId, string? status, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Lots.Where(l => l.CompanyId == companyId).AsQueryable();
+        var query = dbContext.Lots.AsNoTracking().Where(l => l.CompanyId == companyId).AsQueryable();
 
         if (productId.HasValue)
         {
